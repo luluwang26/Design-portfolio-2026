@@ -7,7 +7,7 @@
   <title>“How it works” in Guided Onboarding — Lulu Wang</title>
   <meta name="description"
     content="Bringing product understanding into onboarding so more new customers reach value faster.">
-  <link rel="stylesheet" href="../assets/style.css?v=132">
+  <link rel="stylesheet" href="../assets/style.css?v=133">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -49,38 +49,22 @@
     </div>
   </header>
 
-  <section class="cs-banner cs-banner--proto">
-    <div class="hero-proto">
-      <div class="laptop-mock">
-        <div class="laptop-lid">
-          <div class="laptop-screen proto-fit">
-            <iframe title="Interactive prototype of the &quot;How it works&quot; onboarding walkthrough"
-              src="https://embed.figma.com/proto/2l2Tjm7yYYDeJR0BUOvlQT/2027-Portfolio?node-id=10005-34992&amp;page-id=9623%3A944&amp;starting-point-node-id=10005%3A34992&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share"
-              allowfullscreen></iframe>
-            <!-- First frame of the prototype, held over the embed until it has loaded. -->
-            <img class="proto-poster" src="../assets/img/how it works/Loading-proto.png" alt="" aria-hidden="true"
-              width="2880" height="1833" fetchpriority="high">
-          </div>
-        </div>
-        <div class="laptop-base"><span class="laptop-notch"></span></div>
+  <section class="cs-banner cs-banner--bleed cs-banner--hiw">
+    <div class="feature-video feature-video--hero feature-video--hiw">
+      <div class="feature-video-frame">
+        <video src="../assets/img/how it works/how-it-works.mp4" poster="../assets/img/how it works/poster-hero.jpg" muted playsinline
+          preload="none" data-autoplay
+          aria-label="The &quot;How it works&quot; onboarding: a new customer signs up from the Payd homepage and walks through the short product tour before setup."></video>
       </div>
-    </div>
-
-    <!-- Loading toast: springs in from the top of the hero, counts the embed in,
-         then springs back out as the prototype takes over. -->
-    <div class="proto-toast" id="proto-toast" role="status" aria-live="polite">
-      <div class="proto-toast-card">
-        <div class="proto-gauge" style="--stroke-percent: 0">
-          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-            <circle class="gauge-track" cx="50" cy="50" r="45" stroke-width="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <circle class="gauge-fill" cx="50" cy="50" r="45" stroke-width="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-          <span class="proto-gauge-num">0</span>
-        </div>
-        <p class="proto-toast-title">Prototype is loading...</p>
-      </div>
+      <button type="button" class="play-toggle" data-label="feature video" aria-label="Play feature video">
+        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+        </svg>
+      </button>
     </div>
   </section>
 
@@ -253,7 +237,7 @@
       <h2><span class="sec-num">04</span>Final design &amp; user tests</h2>
       <p>In practical terms, the design did what a good salesperson or implementation partner does in a live
         conversation: explain the product in the customer's language before asking them to configure it.</p>
-      <p>You can walk the flow yourself in the live prototype at the top of this page.</p>
+      <p>You can watch the flow in the recording at the top of this page.</p>
       <p>After I created the concept, I partnered with our researcher to test it with 8 new customers. The strongest
         signal was that <strong>customers generally understood the intent of the experience</strong>. Several read it as
         a tutorial or product overview and said it looked simple, useful, and approachable, something they could imagine
@@ -346,105 +330,56 @@
   </div>
 
   <script>
-    // The Figma prototype renders at its native 1440x916. Scale it to fill its
-    // container exactly, so it fits edge to edge with no Figma letterboxing.
+    // Feature videos, after Mercury's marketing site: each rests on a still frame
+    // and plays inline, muted. One button toggles play and pause and its label
+    // follows suit; clicking the video does the same. Only one runs at a time.
+    //
+    // Hero videos (data-autoplay) start on their own when the page loads, unless
+    // the visitor's system asks for reduced motion. Nothing loops: when a video
+    // finishes, load() resets it to its still (the poster) and the button goes
+    // back to Play. That reset is why autoplay is started here rather than by the
+    // autoplay attribute, which would make load() set it running again.
     (function () {
-      var boxes = document.querySelectorAll('.proto-fit');
-      Array.prototype.forEach.call(boxes, function (box) {
-        var frame = box.querySelector('iframe');
-        if (!frame) return;
-        function fit() {
-          frame.style.transform = 'scale(' + (box.clientWidth / 1440) + ')';
-        }
-        fit();
-        window.addEventListener('resize', fit);
-        if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
-      });
-    })();
-  </script>
+      var players = document.querySelectorAll('.feature-video');
+      var videos = document.querySelectorAll('.feature-video video');
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <script>
-    // The poster is the prototype's own first frame, so the laptop shows the
-    // real opening screen from the moment the page paints, and the viewer
-    // never sees Figma's blank canvas or its loading bar.
-    //
-    // The poster covers the embed and swallows clicks until the prototype is
-    // ready, so nobody can interact with a half-loaded player.
-    //
-    // Figma gives us nothing to wait ON: the embed posts no readiness message
-    // (verified — zero postMessages from any origin over 65s), and same-origin
-    // rules prevent watching its loading bar from out here. The iframe's own
-    // load event only means the document arrived, not that the player has
-    // finished. So the handover is a timed hold after that event.
-    //
-    // The same hold drives the loading toast's gauge, so the ring reaches 100%
-    // at the exact moment the prototype takes over. Change it in one place.
-    (function () {
-      var HOLD_AFTER_LOAD_MS = 5000;
+      Array.prototype.forEach.call(players, function (box) {
+        var video = box.querySelector('video');
+        var btn = box.querySelector('.play-toggle');
+        if (!video || !btn) return;
+        var label = btn.getAttribute('data-label') || 'video';
 
-      var boxes = document.querySelectorAll('.proto-fit');
-      if (!boxes.length) return;
-
-      var toast = document.getElementById('proto-toast');
-      var gauge = toast && toast.querySelector('.proto-gauge');
-      var num = toast && toast.querySelector('.proto-gauge-num');
-
-      function reveal(box) { box.classList.add('proto-ready'); }
-
-      var EXIT_MS = 300;
-
-      // Counts the ring from 0 to 100 across the hold, then springs the toast
-      // back out. rAF paints the sweep smoothly, but completion is owned by a
-      // plain timer: browsers pause rAF in background tabs, and without this
-      // the gauge would stall mid-count and leave the prototype masked for
-      // good. Same reason the toast is hidden on a timer rather than on
-      // animationend — under prefers-reduced-motion there is no animation, so
-      // that event would never arrive.
-      function runGauge(done) {
-        var start = performance.now();
-        var finished = false;
-
-        function set(pct) {
-          if (!gauge || !num) return;
-          gauge.style.setProperty('--stroke-percent', pct);
-          num.textContent = pct;
+        function sync() {
+          var playing = !video.paused && !video.ended;
+          btn.setAttribute('data-state', playing ? 'playing' : 'paused');
+          btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + label);
         }
 
-        function finish() {
-          if (finished) return;
-          finished = true;
-          set(100);
-          done();
-          if (!toast) return;
-          toast.setAttribute('data-state', 'out');
-          setTimeout(function () { toast.setAttribute('hidden', ''); }, EXIT_MS);
+        function start() {
+          Array.prototype.forEach.call(videos, function (v) {
+            if (v !== video && !v.paused) v.pause();
+          });
+          var attempt = video.play();
+          if (attempt && attempt.catch) attempt.catch(sync);
         }
 
-        (function step() {
-          if (finished) return;
-          var pct = Math.min(100, Math.round(((performance.now() - start) / HOLD_AFTER_LOAD_MS) * 100));
-          set(pct);
-          if (pct < 100) requestAnimationFrame(step);
-        })();
+        function toggle() {
+          if (video.paused) { start(); } else { video.pause(); }
+        }
 
-        setTimeout(finish, HOLD_AFTER_LOAD_MS);
-      }
-
-      Array.prototype.forEach.call(boxes, function (box) {
-        var frame = box.querySelector('iframe');
-        var poster = box.querySelector('.proto-poster');
-        if (!frame || !poster) return;
-
-        // The embed can fire load more than once; only ever count in once.
-        var started = false;
-
-        // If the embed never loads, the poster and toast stay up — showing the
-        // first frame beats showing a broken player.
-        frame.addEventListener('load', function () {
-          if (started) return;
-          started = true;
-          runGauge(function () { reveal(box); });
+        btn.addEventListener('click', toggle);
+        video.addEventListener('click', toggle);
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        video.addEventListener('ended', function () {
+          video.load();
+          sync();
         });
+        sync();
+
+        if (video.hasAttribute('data-autoplay') && !reduceMotion) start();
       });
     })();
   </script>

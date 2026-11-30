@@ -4989,3 +4989,28 @@ body.lb-open {
     padding: 24px 16px;
   }
 }
+
+/* ---------- How it works hero video (2026-11-30) ----------
+   Replaces the embedded Figma prototype. The recording (3192x2160 source,
+   1920x1300 export) is held to the reading column on the lavender band. */
+.cs-banner--hiw {
+  background: #EEEDFA;
+  padding: 40px 0;
+}
+
+.feature-video--hero.feature-video--hiw {
+  width: min(calc(var(--cs-col) - 48px), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.feature-video--hiw .feature-video-frame {
+  aspect-ratio: 1920 / 1300;
+  background: #EEEDFA;
+  border-radius: 8px;
+}
+
+.feature-video--hiw .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}

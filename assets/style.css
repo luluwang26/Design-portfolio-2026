@@ -5014,3 +5014,89 @@ body.lb-open {
   bottom: 12px;
   background: rgba(57, 57, 57, 0.55);
 }
+
+/* ---------- Sales Connect hero, new recording (2026-12-03) ----------
+   "sales booking-final" is a full-frame capture (2094x1308 source, 1920x1200
+   export) with no side margins, so the old clip-path and off-video play
+   control no longer apply. Held to the reading column like the other heroes. */
+.feature-video--hero.feature-video--sc2 {
+  width: min(calc(var(--cs-col) - 48px), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.feature-video--sc2 .feature-video-frame {
+  aspect-ratio: 1920 / 1200;
+  background: #fff;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+}
+
+.feature-video--sc2 .feature-video-frame video {
+  clip-path: none;
+}
+
+.feature-video--sc2 .play-toggle,
+.feature-video--hero.feature-video--sc2 .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}
+
+/* Sales Connect section 03 decision boards (2026-12-03): full column width,
+   stacked 16px apart as in the design. */
+.cs-figure.sc-decision {
+  margin: 0 0 16px;
+}
+
+.cs-figure.sc-decision img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Lightbox zoom (Sales Connect, 2026-12-03). The fitted image invites a click
+   to zoom; once zoomed, the overlay itself scrolls and the image shows at full
+   detail. The backdrop and close button are pinned so they stay put while the
+   picture pans underneath. */
+.lightbox.lb-can-zoom .lightbox-img {
+  cursor: zoom-in;
+}
+
+.lightbox.lb-zoomed {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 32px;
+}
+
+.lightbox.lb-zoomed .lightbox-backdrop {
+  position: fixed;
+}
+
+.lightbox.lb-zoomed .lightbox-inner {
+  max-width: none;
+  max-height: none;
+  width: max-content;
+  min-height: calc(100vh - 64px);
+  justify-content: center;
+  margin: 0 auto;
+  animation: none;
+}
+
+.lightbox.lb-zoomed .lightbox-img {
+  max-width: none;
+  max-height: none;
+  height: auto;
+  cursor: grab;
+}
+
+.lightbox.lb-zoomed .lightbox-img:active {
+  cursor: grabbing;
+}
+
+.lightbox.lb-zoomed .lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+}

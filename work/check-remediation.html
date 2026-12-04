@@ -7,7 +7,7 @@
   <title>Rescuing returned checks — Lulu Wang</title>
   <meta name="description"
     content="An opinionated, self-service workflow that lets AP customers fix returned checks in the product instead of letting the payment quietly fail.">
-  <link rel="stylesheet" href="../assets/style.css?v=137">
+  <link rel="stylesheet" href="../assets/style.css?v=139">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -86,9 +86,6 @@
 
         <dt>Team:</dt>
         <dd>1 product manager, 1 product designer, 1 front-end engineer, 1 back-end engineer.</dd>
-
-        <dt>AI Concept:</dt>
-        <dd><a class="glance-jump" href="#ai-concept">View prototype</a></dd>
       </dl>
 
       <div class="stat-row">
@@ -307,46 +304,6 @@
         exceptions.</p>
     </section>
 
-    <section class="cs-section cs-ai" id="ai-concept">
-      <h2><span class="sec-num">06</span>AI concept</h2>
-      <p><strong>“Show how easy it is to fix”, but is it really easy?</strong> No. AP still has to email or call the
-        vendor to confirm the address, or digging through invoices, W-9s and email. The interface could change intent,
-        but it doesn’t replace the manual work. An agentic system can. Here are the 4 main steps:</p>
-      <ol>
-        <li><span class="lead">Triage.</span> It lists every returned check with how many days are left before it voids,
-          so the most urgent comes first.</li>
-        <li><span class="lead">Gather evidence, then recommend.</span> For each check it compares the address that was
-          mailed with recent invoices, the W-9 and the inbox, and recommends a validated address.</li>
-        <li><span class="lead">Ask the vendor.</span> A reissue needs the vendor’s confirmation. The vendor can approve,
-          correct the address, or switch to electronic payment.</li>
-        <li><span class="lead">Screen the reply and follow up.</span></li>
-      </ol>
-      <p>Guardrails: It never reissues on its own recommendation, contacts vendors only through details already on file,
-        never takes bank details by chat or email, and holds the payment at the first sign of fraud.</p>
-
-      <figure class="cs-figure cr-agent-design">
-        <a href="../assets/img/Check remediation/agent-design.png" target="_blank" rel="noopener">
-          <img src="../assets/img/Check remediation/agent-design.png" width="1508" height="1808" loading="lazy"
-            alt="Agent design diagram. The agent gathers evidence automatically, recommends a better address and asks the vendor on file, while fraud rules screen every step and hold the payment on any signal. The vendor approves or corrects the address, adds a bank account, or doesn't reply before day N; rules check the reply, then the system reissues the check, pays electronically, or hands the address fix to the AP user in the existing flow. No reissue happens until the vendor or the AP user confirms the address.">
-        </a>
-      </figure>
-
-      <figure class="proto-figure">
-        <div class="proto-frame proto-live">
-          <div class="proto-screen proto-fit">
-            <iframe title="Interactive concept prototype: a payment assistant that fixes returned checks"
-              src="../proto/check-remediation/index.html" loading="lazy"></iframe>
-          </div>
-        </div>
-        <img class="proto-still" src="../assets/img/Check remediation/ai-concept.jpg" width="2160" height="1350"
-          alt="Concept prototype: the Payments Out table of returned checks, with the payment assistant open beside it showing evidence from four sources and a recommended, validated address."
-          loading="lazy">
-        <figcaption>A scripted, interactive prototype. Click Fix now on any vendor; each one is a different case.
-          <a href="../proto/check-remediation/index.html" target="_blank" rel="noopener">Open full screen ↗</a>
-        </figcaption>
-      </figure>
-    </section>
-
     <nav class="cs-pager" aria-label="Case study navigation">
       <a class="pager-link prev" href="basic-ftu-redesign.html">
         <span class="pager-dir">← Previous</span>
@@ -442,27 +399,6 @@
           setOpen(false);
           trigger.focus();
         }
-      });
-    })();
-  </script>
-
-  <script>
-    // The AI concept prototype renders at its native 1440x900 frame. Read that
-    // size off the iframe rather than assuming it, then scale to fill the frame
-    // exactly.
-    (function () {
-      var boxes = document.querySelectorAll('.proto-fit');
-      Array.prototype.forEach.call(boxes, function (box) {
-        var frame = box.querySelector('iframe');
-        if (!frame) return;
-        function fit() {
-          var native = frame.offsetWidth;
-          if (!native) return;
-          frame.style.transform = 'scale(' + (box.clientWidth / native) + ')';
-        }
-        fit();
-        window.addEventListener('resize', fit);
-        if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
       });
     })();
   </script>

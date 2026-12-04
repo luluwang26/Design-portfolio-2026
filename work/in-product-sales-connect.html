@@ -7,7 +7,7 @@
   <title>In-Product Sales Connect — Lulu Wang</title>
   <meta name="description"
     content="Building a path from self-onboarding to human help when the quarter could not wait.">
-  <link rel="stylesheet" href="../assets/style.css?v=137">
+  <link rel="stylesheet" href="../assets/style.css?v=139">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -130,77 +130,28 @@
         talk to a product expert now." That became <strong>the design challenge: create a human-help layer inside
           self-onboarding that would feel useful, timely, and trustworthy without turning the product into a sales
           trap.</strong></p>
-    </section>
-
-    <section class="cs-section">
-      <h2><span class="sec-num">02</span>Three ways to find out why</h2>
-
-      <div class="method-tree method-tree--branch">
-        <div class="method-question">Why onboarding was posting negative net adds month over month.</div>
-
-        <svg class="method-links" viewBox="0 0 820 72" fill="none" aria-hidden="true">
-          <g stroke="#D5D5D5" stroke-width="1.5">
-            <path d="M136 31.5 H674" stroke-dasharray="4 4" />
-            <path d="M136 31.5 V66" stroke-dasharray="4 4" />
-            <path d="M400 31.5 V66" stroke-dasharray="4 4" />
-            <path d="M674 31.5 V66" stroke-dasharray="4 4" />
-            <path d="M400 31.5 V7" stroke-dasharray="4 4" />
-            <path d="M394.5 11 L400 4 L405.5 11" stroke-linecap="round" stroke-linejoin="round" />
-          </g>
-          <g fill="#D5D5D5">
-            <circle cx="136" cy="69" r="3" />
-            <circle cx="400" cy="69" r="3" />
-            <circle cx="674" cy="69" r="3" />
-          </g>
-        </svg>
-
-        <div class="method-cards">
-          <div class="method-card">
-            <h3>Talk to customers</h3>
-            <p>Sit in 12 moderated trial user interviews, synthesized independently</p>
-          </div>
-          <div class="method-card">
-            <h3>Sales calls</h3>
-            <p>Listened to dozens of recorded sales calls</p>
-          </div>
-          <div class="method-card">
-            <h3>Cross-functional workshop</h3>
-            <p>Organized and led a 15 people working session to create onboarding flow concepts</p>
-          </div>
+      <p>Below is the legacy onboarding experience.</p>
+      <div class="feature-video feature-video--panel feature-video--sclegacy">
+        <div class="feature-video-frame">
+          <video src="../assets/img/sales connect/legacy.mp4"
+            poster="../assets/img/sales connect/poster-legacy.jpg" muted playsinline preload="none"
+            aria-label="The legacy AP onboarding: a new customer signs up and moves straight into setup steps, with no way to reach a person."></video>
         </div>
-      </div>
-
-      <p>We paired moderated interviews with recently signed-up customers and dozens of recorded sales qualification and
-        discovery calls. The synthesis showed that new AP/AR customers often had real business pain and strong intent,
-        but were missing clarity on how the platform worked, how it would fit into their workflow, and what to do first
-        once they entered the product.</p>
-
-      <p><strong>One insight</strong> mattered especially for this project: <strong>customers were often convinced by
-          the platform when a salesperson demonstrated the right workflow in context.</strong> Those demos were the
-        "aha" moments that helped customers see why the platform was a good fit — especially around approval workflows,
-        bill intake, and secure payments. That made the opportunity clear: if customers were already seeking confidence,
-        structure, and fast answers, then an in-product path to a person should be part of onboarding.</p>
-
-      <figure class="cs-figure">
-        <img src="../assets/img/how it works/what customers say.png"
-          alt="Affinity board synthesising what trial customers said about AP onboarding, grouped into intent, misdirected recipients, education, account succession, one-stop shop, and ongoing usage issues.">
-      </figure>
-
-      <div class="quote-card">
-        <span class="chip chip-grey">What customers say about getting help during onboarding</span>
-
-        <blockquote>"Having access to a real person will make or break my decision. No AI chatbot."</blockquote>
-
-        <blockquote>One participant mentioned that even though she created a trial account, she wasn't aware that the
-          advanced payables product could solve these specific needs for her — education was a big gap.</blockquote>
-
-        <blockquote>"[How do I] see transactions as individual line items? How does it save me money and time? I wish
-          someone can explain it to me."</blockquote>
+        <button type="button" class="play-toggle" data-label="legacy onboarding video"
+          aria-label="Play legacy onboarding video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
       </div>
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">03</span>The decision I made, and why</h2>
+      <h2><span class="sec-num">02</span>The decision I made, and why</h2>
 
       <figure class="cs-figure sc-decision">
         <img src="../assets/img/sales connect/decisions/1-workflow.png" width="4096" height="774" loading="lazy"
@@ -244,7 +195,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">04</span>Phased launch &amp; learnings</h2>
+      <h2><span class="sec-num">03</span>Phased launch &amp; learnings</h2>
       <p>This feature was designed to be learned into.</p>
       <p>The PRD proposed a phased experiment behind a growth feature flag: start with a 50/50 A/B test and an 80%
         holdout, then reduce the holdout, and eventually widen rollout as confidence increased.</p>
@@ -262,7 +213,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">05</span>Key design decisions &amp; tradeoffs</h2>
+      <h2><span class="sec-num">04</span>Key design decisions &amp; tradeoffs</h2>
       <ol>
         <li>Hold user intent across the wait, instead of waiting to surface the offer until the booking link was ready.
           That meant showing the human-help message in signup, even though the user could not book immediately.</li>
@@ -277,7 +228,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">06</span>Outcome &amp; impact</h2>
+      <h2><span class="sec-num">05</span>Outcome &amp; impact</h2>
       <p>The feature created a booking funnel where none previously existed.</p>
       <p>Results: About <strong>5.5% of users who arrive in product now book a call</strong>, rising to 7.22% among
         users who reach the "ready to schedule" state. Roughly <strong>50% of booked calls were attended</strong>, and
@@ -290,7 +241,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">07</span>Reflection &amp; next steps</h2>
+      <h2><span class="sec-num">06</span>Reflection &amp; next steps</h2>
       <p>The biggest lesson from this project was that the constraint became the design. At first, the seven-minute
         routing delay looked like a blocker. In practice, it forced the team to design a more honest and more resilient
         experience.</p>

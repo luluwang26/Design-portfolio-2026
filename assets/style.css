@@ -5100,3 +5100,40 @@ body.lb-open {
   right: 16px;
   z-index: 2;
 }
+
+/* Sales Connect section 01 legacy recording (2026-12-03): 2862x1826 source,
+   1920x1224 export, full column width with a hairline frame. */
+.feature-video--sclegacy .feature-video-frame {
+  aspect-ratio: 1920 / 1224;
+  background: #fff;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+}
+
+.feature-video--sclegacy .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}
+
+/* Trust in search hero, final recording (2026-12-03): full-frame capture
+   (2446x1630 source, 1920x1280 export), held to the reading column with a
+   hairline frame; play control inside the video. */
+.feature-video--hero.feature-video--tis2 {
+  width: min(calc(var(--cs-col) - 48px), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.feature-video--tis2 .feature-video-frame {
+  aspect-ratio: 1920 / 1280;
+  background: #F4F4F3;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+}
+
+.feature-video--tis2 .play-toggle,
+.feature-video--hero.feature-video--tis2 .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}

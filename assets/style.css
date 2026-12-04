@@ -1953,13 +1953,13 @@ a:hover {
 
 .cs-nav-dropdown a:hover,
 .cs-nav-dropdown a:focus-visible {
-  background: var(--cs-accent-tint);
-  color: var(--cs-accent);
+  background: #FAFAFA;
+  color: var(--ink);
 }
 
 /* The page you are already on, marked in the menu. */
 .cs-nav-dropdown a[aria-current="page"] {
-  color: var(--cs-accent);
+  color: #FF5A0A;
   font-weight: 600;
 }
 

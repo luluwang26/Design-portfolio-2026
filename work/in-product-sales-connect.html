@@ -212,23 +212,9 @@
       </ul>
     </section>
 
-    <section class="cs-section">
-      <h2><span class="sec-num">04</span>Key design decisions &amp; tradeoffs</h2>
-      <ol>
-        <li>Hold user intent across the wait, instead of waiting to surface the offer until the booking link was ready.
-          That meant showing the human-help message in signup, even though the user could not book immediately.</li>
-        <li>Be honest about what the system could promise. I chose to design around a truthful promise, that a product
-          expert would be matched and made available, rather than a more persuasive but less reliable one.</li>
-        <li>Place the offer in two high-value moments, but not everywhere. We surfaced it in signup and again in Get
-          Started, where returning intent naturally reappears.</li>
-        <li>Optimize for self-selection and lead quality, not maximum volume.</li>
-        <li>The team explicitly decided not to route the in-product links through the newer workflow because that would
-          introduce risk of misrouted calls. The experience sat alongside existing routing instead of replacing it.</li>
-      </ol>
-    </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">05</span>Outcome &amp; impact</h2>
+      <h2><span class="sec-num">04</span>Outcome &amp; impact</h2>
       <p>The feature created a booking funnel where none previously existed.</p>
       <p>Results: About <strong>5.5% of users who arrive in product now book a call</strong>, rising to 7.22% among
         users who reach the "ready to schedule" state. Roughly <strong>50% of booked calls were attended</strong>, and
@@ -241,7 +227,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">06</span>Reflection &amp; next steps</h2>
+      <h2><span class="sec-num">05</span>Reflection &amp; next steps</h2>
       <p>The biggest lesson from this project was that the constraint became the design. At first, the seven-minute
         routing delay looked like a blocker. In practice, it forced the team to design a more honest and more resilient
         experience.</p>

@@ -5137,3 +5137,20 @@ body.lb-open {
   bottom: 12px;
   background: rgba(57, 57, 57, 0.55);
 }
+
+/* Where is my money? hero, final recording (2026-12-03): full-frame capture
+   (2862x1694 source, 1920x1136 export) on white, hairline frame, play
+   control inside the video. */
+.feature-video--ftu2 .feature-video-frame {
+  aspect-ratio: 1920 / 1136;
+  background: #fff;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+}
+
+.feature-video--ftu2 .play-toggle,
+.feature-video--hero.feature-video--ftu2 .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}

@@ -7,7 +7,7 @@
   <title>Answering “Where is my money?” — Lulu Wang</title>
   <meta name="description"
     content="Clarifying payment status, offering best next steps, and introducing product value to new receivers after they sign up.">
-  <link rel="stylesheet" href="../assets/style.css?v=143">
+  <link rel="stylesheet" href="../assets/style.css?v=145">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -66,34 +66,33 @@
     </div>
   </section>
 
-  <main class="cs-main cs-main--coral">
+  <main class="cs-main cs-main--coral cs-main--ftu2">
 
     <p class="cs-tag">Receiver Onboarding · Network Growth · A/B test</p>
     <h1 class="cs-title">Answering “Where is my money?”</h1>
-    <p class="cs-lede cs-lede--strong">Redesigning first-time use for new receivers</p>
+    <p class="cs-lede cs-lede--strong">Redesigning the first experience of getting paid.</p>
 
     <section class="glance-card">
       <span class="chip chip-accent">At a glance</span>
       <dl class="glance-list">
         <dt>Problem:</dt>
         <dd>Receivers come to the platform with a very narrow first job to be done: get paid by a customer. At the time,
-          the platform had millions of receiver accounts, but only a small fraction were transacting, and most
-          transacting receivers stopped using the platform after three months.</dd>
+          the platform had millions of receiver accounts, but only a small fraction were transacting, most transacting
+          receivers stopped using the platform after three months.</dd>
 
         <dt>Design process:</dt>
         <dd>Design audit → qualitative + survey research → concept in Figma → concept testing → iteration and design
-          lock
-          → launch-ready UX.</dd>
+          lock → launch-ready UX.</dd>
 
         <dt>Scope:</dt>
-        <dd>From the moment a customer receives a sign up email to the moment when the fund lands in their linked bank.
-        </dd>
+        <dd>from the moment a customer receives a sign up email to the moment when the fund lands in their linked
+          bank.</dd>
 
         <dt>Research:</dt>
         <dd>A 10-participant qualitative study and a 1,056-respondent survey plus a 10-participant concept testing.</dd>
 
         <dt>Hypothesis:</dt>
-        <dd>By redesigning the receiver dashboard to clarify payment status, offer best next steps and explain product
+        <dd>By redesigning receiver dashboard to clarify payment status, offer best next steps and explain product
           value, we will improve receiver activation and retention.</dd>
 
         <dt>Team:</dt>
@@ -118,25 +117,26 @@
 
     <section class="cs-section">
       <h2><span class="sec-num">01</span>Where it got hard</h2>
-      <p>The platform had millions of receiver accounts, but only a small fraction ever transacted, and most stopped
-        using the platform within three months. Receivers are asked by their customers to create a free account to get
-        paid, so they arrive with money waiting, and the first-time experience couldn’t answer the only question they
-        had: where is my money, and when does it land?</p>
-      <div class="quote-card">
-        <span class="chip chip-grey">User quotes</span>
+      <p>BILL is a B2B payment network where payors can pay receivers via the platform, receivers are asked by payors
+        (their customers) to create a free BILL account to get paid. The platform had millions of receiver accounts,
+        but only a small fraction were transacting and most transacting receivers stopped using the platform after
+        three months. Below is the legacy vendor onboarding experience.</p>
 
-        <p class="quote-lead">Payment uncertainty created real emotional drag.</p>
-        <blockquote>"When I meant cumbersome, there was like a lot of stuff that I knew I didn't need… I don't
-          understand
-          why all this stuff is here, I'm just trying to get paid."</blockquote>
-
-        <p class="quote-lead">Timing clarity mattered more than feature discovery.</p>
-        <blockquote>"The biggest challenges are, timing, understanding when a payment is going to be made… It's nice to
-          see a due date but that doesn't mean that that is when we will receive payment."</blockquote>
-
-        <p class="quote-lead">The payment process itself wasn't intuitive.</p>
-        <blockquote>"I had gotten a notification on my phone that I have an invoice… I didn't know exactly what that
-          meant."</blockquote>
+      <div class="feature-video feature-video--panel feature-video--ftulegacy">
+        <div class="feature-video-frame">
+          <video src="../assets/img/ftu/v2/legacy.mp4" poster="../assets/img/ftu/v2/poster-legacy.jpg" muted playsinline
+            preload="none"
+            aria-label="The legacy vendor onboarding: a receiver opens the payment email, signs up and lands on a page that doesn't say where their payment is."></video>
+        </div>
+        <button type="button" class="play-toggle" data-label="legacy video" aria-label="Play legacy video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
       </div>
 
       <p><span class="lead">How I found out.</span> I went through the receiver experience myself, creating a payor
@@ -150,7 +150,7 @@
         <div class="method-cards">
           <div class="method-card">
             <h3>Talk to customers</h3>
-            <p>Qual: 10 interviews;<br>Quant: survey (1,056 responses)</p>
+            <p>Qual: 10 interviews<br>Quant: survey (1,056 responses)</p>
           </div>
           <div class="method-card">
             <h3>Map customer journey</h3>
@@ -163,16 +163,25 @@
         </div>
       </div>
 
+      <div class="quote-card">
+        <span class="chip chip-grey">User quotes</span>
+        <blockquote>"When I meant cumbersome, there was like a lot of stuff that I knew I didn't need… I don't understand
+          why all this stuff is here, I'm just trying to get paid."</blockquote>
+        <blockquote>"The biggest challenges are, timing, understanding when a payment is going to be made… It's nice to
+          see a due date but that doesn't mean that that is when we will receive payment."</blockquote>
+        <blockquote>"I had gotten a notification on my phone that I have an invoice… I didn't know exactly what that
+          meant."</blockquote>
+      </div>
+
       <div class="cause-card">
         <span class="chip chip-rose">Root cause #1</span>
-        <p class="cause-title">Receivers don't know what value the platform offers.</p>
+        <p class="cause-title">Receivers don’t know what value BILL offers.</p>
         <p>A majority of survey respondents said they signed up because a customer asked them to.</p>
       </div>
 
       <div class="cause-card">
         <span class="chip chip-rose">Root cause #2</span>
-        <p class="cause-title">No single source-of-truth for payment status, causing them to ask "Where is my money?"
-        </p>
+        <p class="cause-title">No single source-of-truth for payment status causing them to ask “Where is my money?”</p>
         <p>The biggest sources of friction were uncertainty about payment timing, confusion about whether action was
           required, and a lack of clarity about what the platform was doing on the user's behalf.</p>
       </div>
@@ -180,306 +189,156 @@
       <div class="cause-card">
         <span class="chip chip-rose">Root cause #3</span>
         <p class="cause-title">Receivers are uncertain about what actions to take after signing up.</p>
-        <p>Some receivers thought they were receiving a one-time payment and were done.</p>
+        <p>Some receivers thought they are receiving an one-time payment and done.</p>
       </div>
 
       <div class="statement-card">
         <p class="statement-title">Problem Statement</p>
         <blockquote>How may we clarify payment status, offer best next steps and introduce product value to new
-          receivers
-          after they sign up?</blockquote>
+          receivers after they sign up?</blockquote>
       </div>
     </section>
 
     <section class="cs-section">
       <h2><span class="sec-num">02</span>The decision I made, and why</h2>
-      <p>I redesigned the “Get Started” page, where new receivers land after signing up, to be payment-status-first:
-        answer “how and when will I get paid?” before teaching anything else. The product tour became optional and moved
-        later. The redesign also moved the experience onto the design system.</p>
-      <p><span class="lead">Why:</span> timing clarity beat feature discovery in every research signal, and invoicing,
-        network and upsell messaging at the moment of maximum anxiety was noise. The journey map shows that moment.</p>
+      <p>We found many issues that could cause low activation, but decided to redesign the “Get Started” page. We chose
+        this moment because users who arrived here have the highest intent to receive their payment, improving their
+        first experience of getting paid will persuade them to stay.</p>
+      <p>Also, this is the page new vendors see the moment after signing up, ideally explaining the details about the
+        incoming payment. However the legacy experience failed to answer that question.</p>
       <figure class="cs-figure">
         <img src="../assets/img/ftu/ftu-journey map.png"
-          alt="Customer journey mapped against psych level: entry points and signup jump to a Peak, setup and identity verification drop to a Pit, adding a bank recovers, and the Get Started page is marked as the moment to redesign.">
+          alt="Customer journey map from sign-up email to Get Started: psych level peaks at sign up, drops through identity verification and bank setup, and the Get Started page is marked as the moment to redesign."
+          width="4037" height="1105">
       </figure>
-
       <p>The hard part was that “where is my money?” has a different answer in every state: whether a payment is on the
         way, whether an invoice exists for it, how the receiver gets paid (ACH or instant transfer), and whether bank
         verification succeeded. I mapped those variables into a decision tree so every state got a clear answer and a
         next step.</p>
       <figure class="cs-figure">
-        <img src="../assets/img/ftu/ftu-logic-diagram.png"
-          alt="Receiver first-time-use experience logic: a decision tree branching on bank verification success, network connection with the customer, whether a payment is scheduled, and whether the receiver takes Instant Transfer.">
-      </figure>
-
-      <p>A payment status widget answers “where is my money?” in each of those states. Change the inputs to see the
-        answer each receiver gets:</p>
-      <div class="concept-block state-proto" id="widget-states" data-state-proto>
-        <p class="state-eq" aria-hidden="true"><span class="eq-ui">ui</span> = fn(<span class="eq-state">state</span>)</p>
-
-        <div class="state-proto-body">
-          <div class="state-controls">
-            <div class="state-ctl" data-key="payments" role="group" aria-labelledby="ctl-payments">
-              <span class="state-ctl-label" id="ctl-payments">Payments</span>
-              <div class="seg">
-                <button type="button" data-value="0">None</button>
-                <button type="button" data-value="1">1</button>
-                <button type="button" data-value="2">2</button>
-              </div>
-            </div>
-            <div class="state-ctl" data-key="payout" role="group" aria-labelledby="ctl-payout">
-              <span class="state-ctl-label" id="ctl-payout">Receiving via</span>
-              <div class="seg">
-                <button type="button" data-value="instant">Instant</button>
-                <button type="button" data-value="ach">ACH</button>
-              </div>
-            </div>
-            <div class="state-ctl" data-key="status" role="group" aria-labelledby="ctl-status">
-              <span class="state-ctl-label" id="ctl-status">Payment status</span>
-              <div class="seg">
-                <button type="button" data-value="flight">In flight</button>
-                <button type="button" data-value="delivered">Delivered</button>
-              </div>
-            </div>
-            <div class="state-ctl" data-key="age" role="group" aria-labelledby="ctl-age">
-              <span class="state-ctl-label" id="ctl-age">Last delivered</span>
-              <div class="seg">
-                <button type="button" data-value="recent">&lt; 30 days</button>
-                <button type="button" data-value="old">30+ days</button>
-              </div>
-            </div>
-            <div class="state-ctl" data-key="inbox" role="group" aria-labelledby="ctl-inbox">
-              <span class="state-ctl-label" id="ctl-inbox">Invoice in Inbox</span>
-              <div class="seg">
-                <button type="button" data-value="0">None</button>
-                <button type="button" data-value="1">1</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="state-stage">
-            <div class="state-frame">
-              <div class="state-frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="state-cards">
-
-                <!-- 1 · 1 payment on the way, receiving via Instant Transfer -->
-                <div class="pw is-on" data-card="1">
-                  <p class="pw-title">Your $200.00 payment from <span class="pw-blue">Green Plate</span> is on its way</p>
-                  <ul class="pw-meta">
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg>Estimated delivery: June 5, 2026</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h2M9 12h6M9 16h6"/></svg><span>Invoice: <span class="pw-link">1681332429114</span> and <span class="pw-link">3 more</span></span></li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-5 9 5zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18"/></svg>Bank account: Chase ****0210</li>
-                  </ul>
-                  <span class="pw-btn">View Payment Details</span>
-                </div>
-
-                <!-- 2 · 1 payment on the way, receiving via ACH: offer the switch to
-                     Instant Transfer (an instant payment has already landed) -->
-                <div class="pw" data-card="2">
-                  <p class="pw-title">Your $200.00 payment from <span class="pw-blue">Green Plate</span> is on its way</p>
-                  <ul class="pw-meta">
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg>Estimated delivery: June 5, 2026</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h2M9 12h6M9 16h6"/></svg><span>Invoice: <span class="pw-link">1681332429114</span> and <span class="pw-link">3 more</span></span></li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-5 9 5zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18"/></svg>Bank account: Chase ****0210</li>
-                  </ul>
-                  <span class="pw-btn">View Payment Details</span>
-                  <span class="pw-btn pw-btn--ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Get Paid Instantly</span>
-                </div>
-
-                <!-- 3 · No payment on the way, no invoice in Inbox -->
-                <div class="pw" data-card="3">
-                  <p class="pw-h">What’s Next</p>
-                  <ol class="pw-steps">
-                    <li>
-                      <span class="pw-step-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span>
-                      <div class="pw-step-body">If you haven’t invoiced <span class="pw-blue">Green Plate</span>, create an invoice so they can get started with the payment process.<br><span class="pw-btn pw-btn--pill">Invoice Green Plate</span></div>
-                    </li>
-                    <li>
-                      <span class="pw-step-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span>
-                      <div class="pw-step-body">If you already sent an invoice (email, phone, etc.), wait for your customer to start the payment process.</div>
-                    </li>
-                  </ol>
-                </div>
-
-                <!-- 4 · No payment on the way, 1 invoice in Inbox -->
-                <div class="pw" data-card="4">
-                  <p class="pw-h">What’s Next</p>
-                  <ol class="pw-steps">
-                    <li>
-                      <span class="pw-step-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span>
-                      <div class="pw-step-body">View 1 new invoice that <span class="pw-blue">Green Plate</span> has created on your behalf.<br><span class="pw-btn pw-btn--pill">View new invoice</span></div>
-                    </li>
-                    <li>
-                      <span class="pw-step-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span>
-                      <div class="pw-step-body">When a payment is scheduled, we’ll email you to let you know it’s on the way.</div>
-                    </li>
-                  </ol>
-                </div>
-
-                <!-- 5 · Payments delivered -->
-                <div class="pw pw--art" data-card="5">
-                  <img src="../assets/img/ftu/widget-art-highfive.png" alt="" width="330" height="350">
-                  <p class="pw-title">Your 2 payments were delivered.</p>
-                  <span class="pw-btn">View Payment Details</span>
-                </div>
-
-                <!-- 6 · Payments in flight -->
-                <div class="pw pw--art" data-card="6">
-                  <img src="../assets/img/ftu/widget-art-highfive.png" alt="" width="330" height="350">
-                  <p class="pw-title">Your 2 payments are on the way.</p>
-                  <span class="pw-btn">View Payment Details</span>
-                </div>
-
-                <!-- 7 · Empty state -->
-                <div class="pw pw--art" data-card="7">
-                  <img src="../assets/img/ftu/widget-art-mugs.png" alt="" width="340" height="360">
-                  <p class="pw-title">You don’t have any payments now.</p>
-                </div>
-
-              </div>
-            </div>
-
-            <div class="state-readout">
-              <p class="state-name" aria-live="polite"><b data-state-num>State 1 of 7:</b> <span data-state-name>1 payment on the way, receiving via Instant Transfer</span></p>
-              <ol class="state-rail" aria-label="Jump to a state">
-                <li><button type="button" data-goto="1" aria-label="State 1">1</button></li>
-                <li><button type="button" data-goto="2" aria-label="State 2">2</button></li>
-                <li><button type="button" data-goto="3" aria-label="State 3">3</button></li>
-                <li><button type="button" data-goto="4" aria-label="State 4">4</button></li>
-                <li><button type="button" data-goto="5" aria-label="State 5">5</button></li>
-                <li><button type="button" data-goto="6" aria-label="State 6">6</button></li>
-                <li><button type="button" data-goto="7" aria-label="State 7">7</button></li>
-              </ol>
-            </div>
-          </div>
-        </div>
-
-        <p class="state-note">
-          <button type="button" class="state-play" data-state="paused" aria-label="Play the state tour">
-            <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>
-            <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/></svg>
-            <span data-play-label>Play tour</span>
-          </button>
-        </p>
-      </div>
-
-      <p>Concept testing tightened it before launch: payment status and “what happens next” language became more
-        explicit, bank-verification messaging explained that delays could be normal, and card pricing was made less
-        ambiguous.</p>
-      <figure class="cs-figure">
-        <img src="../assets/img/ftu/web/ftu-before and after.png"
-          alt="Before and after of the receiver Get Started page. Before: unclear next steps, no payment status, and a random product feature. After: clear payment status and expectations, clear next steps, and personalized product offerings."
-          width="4096" height="1922">
+        <img src="../assets/img/ftu/v2/logic-tree.png"
+          alt="Receiver first-time-use experience logic: a decision tree branching on bank verification, connection with the customer, whether a payment is scheduled and whether Instant Transfer is on, each ending in the message and next step the receiver sees."
+          width="4096" height="975">
       </figure>
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">03</span>What I tried and dropped</h2>
+      <h2><span class="sec-num">03</span>Design concept &amp; user test</h2>
+      <p>We designed a tutorial section to explain product offerings and “how-tos” (Root cause #1). A “Payment status
+        widget” that answers “Where is my money” question (Root cause #2). A “Get the most out of your account” section
+        to recommend next best actions (Root cause #3).</p>
+      <p>Here’s what we hoped to learn from the user test.</p>
+      <div class="ftu-table-wrap">
+        <table class="cs-table ftu-learn">
+          <thead>
+            <tr><th>“Product offerings” section</th><th>Payment status widget</th><th>Best next steps</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>What are most valuable offerings to receivers?</td>
+              <td>Do we want to show invoice and bank account info here?</td>
+              <td>What actions have the least frictions to take?</td>
+            </tr>
+            <tr>
+              <td>What topics are of most interest to receivers?</td>
+              <td>Will users want to see the Instant Transfer option if it is available?</td>
+              <td>What features should receivers learn about?</td>
+            </tr>
+            <tr>
+              <td>What is the preferred way to learn? Video, article, or others?</td>
+              <td>What other info do they care about?</td>
+              <td>Do users prefer vertical or horizontal layout of the recommended actions?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="cs-figure">
+        <img src="../assets/img/ftu/v2/concepts-ab.png"
+          alt="Concept A and Concept B of the new Get Started page. Both lead with the payment status widget and What's next; Concept A lists four numbered next steps, Concept B shows recommended actions as a grid of cards above a how-it-works video."
+          width="3208" height="1532">
+      </figure>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">04</span>What I tried &amp; dropped</h2>
+      <div class="ftu-table-wrap">
+        <table class="ftu-tried">
+          <thead>
+            <tr><th>Concept</th><th>Finding</th><th>Reference</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Walkthrough</td>
+              <td>A mandatory walkthrough. Made optional: seven of ten participants thought it made sense, but not all
+                wanted to go through it.</td>
+              <td><span class="ftu-ref"><img src="../assets/img/ftu/v2/ref-walkthrough.png"
+                    alt="Walkthrough concept: a welcome modal offering a short product tour." width="774" height="437"></span></td>
+            </tr>
+            <tr>
+              <td>Invoicing &amp; network</td>
+              <td>Early invoicing, network and upsell messaging. “Network” only made sense when it was tied to their
+                actual payment.</td>
+              <td><span class="ftu-ref"><img src="../assets/img/ftu/v2/ref-invoicing-network.png"
+                    alt="Network concept: a modal saying the receiver and their customer are now connected in the network."
+                    width="774" height="569"></span></td>
+            </tr>
+            <tr>
+              <td>Set up guide</td>
+              <td>A 3 step guide to set up essentials.</td>
+              <td><span class="ftu-ref"><img src="../assets/img/ftu/v2/ref-setup-guide.png"
+                    alt="Set up guide concept: a three-step checklist for creating invoices and adding the mobile app."
+                    width="590" height="378"></span></td>
+            </tr>
+            <tr>
+              <td>Nav bar walkthrough</td>
+              <td>A 3-step nav bar stepper takes the user through most used tabs.</td>
+              <td><span class="ftu-ref"><img src="../assets/img/ftu/v2/ref-nav-walkthrough.png"
+                    alt="Nav bar walkthrough concept: a stepper tooltip pointing at a tab in the side navigation."
+                    width="1242" height="1004"></span></td>
+            </tr>
+            <tr>
+              <td>Video tutorials</td>
+              <td>Video tutorials. Dropped for launch because of production cost.</td>
+              <td><span class="ftu-ref ftu-ref--wide"><img src="../assets/img/ftu/v2/ref-video-tutorials.png"
+                    alt="Video tutorials concept: a how-it-works video beside a list of short explainer topics."
+                    width="2348" height="716"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">05</span>Key Decisions &amp; Design lock</h2>
+      <p>The biggest decision was to make the overview experience answer "how and when will I get paid?" before trying
+        to teach anything else. The research was clear that surfacing invoicing, network benefits, and upsell messaging
+        too early made the experience feel noisier, not more valuable. So we pushed the product tour to optional and
+        later.</p>
+      <p>I used the concept-test findings to tighten the design before launch.</p>
       <ul>
-        <li><span class="lead">Video tutorials.</span> Dropped for launch because of production cost.</li>
-        <li><span class="lead">A mandatory walkthrough.</span> Made optional: seven of ten participants thought it made
-          sense, but not all wanted to go through it.</li>
-        <li><span class="lead">Early invoicing, network and upsell messaging.</span> Pulled back from the moment of peak
-          anxiety. “Network” only made sense to people when it was tied to their actual payment.</li>
-        <li><span class="lead">The Concept A layout.</span> Six of ten preferred Concept B as more logically ordered and
-          easier to learn from, so I adopted it.</li>
-        <li><span class="lead">Vague language.</span> Rewritten: “Advanced” sounded expensive or complex, and “arrival
-          date” didn’t say when money would actually hit the bank.</li>
+        <li>Adopted the stronger layout direction from Concept B.</li>
+        <li>Made payment status and "what happens next" language more explicit.</li>
+        <li>Clarified bank-verification messaging so users understood that delays could be normal.</li>
+        <li>Reduced ambiguity around card pricing and payment-option implications.</li>
+        <li>Treated walkthrough content as supportive, not mandatory, so users could stay focused on the main task.</li>
       </ul>
-      <p>Tutorials: a row of video cards (A) versus one hero video with common questions (B).</p>
-      <div class="concept-block">
-        <div class="concept-labels"><span>Concept A</span><span>Concept B</span></div>
-        <div class="concept-pair">
-          <img src="../assets/img/ftu/ftu-concept-A.png"
-            alt="Concept A: a row of video tutorial cards covering the payment process, updating payment methods, and invoicing.">
-          <img src="../assets/img/ftu/ftu-concept-B.png"
-            alt="Concept B: a single hero video paired with a list of common questions about the payment process and network.">
-        </div>
-      </div>
-
-      <p>Next best actions: a vertical list (A) versus a two-column grid (B).</p>
-      <div class="concept-block">
-        <div class="concept-labels"><span>Concept A</span><span>Concept B</span></div>
-        <div class="concept-pair">
-          <img src="../assets/img/ftu/ftu-get%20the%20most%20of%20account-concept-A.png"
-            alt="Concept A: next best actions listed vertically with a promotional card for card payments beside it.">
-          <img src="../assets/img/ftu/ftu-get%20the%20most%20of%20account-concept-B.png"
-            alt="Concept B: the same actions arranged in a two-column grid of tappable rows.">
-        </div>
-      </div>
-
-      <div class="concept-block">
-        <p class="concept-title">What we showed to the users during a test.</p>
-        <div class="concept-labels"><span>Concept A</span><span>Concept B</span></div>
-        <div class="concept-pair">
-          <img src="../assets/img/ftu/ftu-usertest-concept-A.png"
-            alt="Concept A: the Get Started page leading with the payment card and a next-steps list.">
-          <img src="../assets/img/ftu/ftu-usertest-concept-B.png"
-            alt="Concept B: the same page reordered, with recommended actions in a two-column grid and a tutorial block below.">
-        </div>
-      </div>
+      <figure class="cs-figure">
+        <img src="../assets/img/ftu/v2/get-started-new.png"
+          alt="The launched Get Started page: a payment status card showing a $200.00 payment from Green Plate on its way with a progress tracker, delivery date, invoice and bank details, beside a list of recommended next steps."
+          width="2643" height="1473">
+      </figure>
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">04</span>What changed</h2>
-      <p>Measured head-to-head against the legacy first-time-use flow: <span class="lead">+30% invoices created, +22%
-          initial TPV (Total Payment Volume), +21% incremental TPV.</span> Charts are for illustration purposes only.</p>
-      <figure class="cs-figure">
-        <div class="chart-wrap">
-          <img class="chart-base" src="../assets/img/ftu/ftu-results-chart-coral.svg"
-            alt="Grouped bar chart comparing legacy and redesigned flows: invoices created +30%, initial TPV +22%, and incremental TPV +21%.">
-          <img class="chart-badge chart-badge--1" src="../assets/img/ftu/ftu-increase-1-coral.png" alt="" aria-hidden="true">
-          <img class="chart-badge chart-badge--2" src="../assets/img/ftu/ftu-increase-2-coral.png" alt="" aria-hidden="true">
-          <img class="chart-badge chart-badge--3" src="../assets/img/ftu/ftu-increase-3-coral.png" alt="" aria-hidden="true">
-        </div>
-      </figure>
-
+      <h2><span class="sec-num">06</span>Launch &amp; Results</h2>
+      <p>Measured head-to-head against the legacy first-time-use flow: <strong>+30% invoices created, +22% initial TPV
+          (Total Payment Volume), +21% incremental TPV.</strong></p>
       <p>The strongest takeaway for me was that comprehension changed behavior: once receivers could more clearly see
         how and when they would get paid, more of them created invoices, completed the flow, and moved more money
         through the platform.</p>
       <p>It compounded, too. Improving first-time understanding became a growth lever: the invoicing flow later became a
         major paid-tier entry point and contributed meaningfully to paid-tier acquisition and receivable TPV. Trust and
         clarity at first use keep paying.</p>
-    </section>
-
-    <section class="cs-section">
-      <h2><span class="sec-num">05</span>Supplier onboarding vision</h2>
-      <p>The research and learnings of this project served as the foundation for an agentic vendor onboarding vision 3
-        years later.</p>
-      <p>The data pointed out only 39% of vendors who opened onboarding finished it, and the password step alone lost
-        about 20% of vendors a month. Leadership wanted an "onboarding agent," but nobody had defined what it should
-        actually do.</p>
-      <p>I was the lead designer for Phase 1. My job was to turn "build an agent" into a concrete interaction model that
-        vendors would trust with their tax ID and bank details.</p>
-      <p>I did two things.</p>
-      <p>First, I defined a principle that the agent should deliver value before asking for commitment. The payment shows
-        up first, and the password moves to the end. Our Maze study with 24 vendors showed their unwillingness to commit
-        to account creation before seeing their first payment. One vendor said, "I just want to get paid, not have to
-        manage another account."</p>
-      <p>Second, I designed the trust model for the agent's work. The agent pre-fills the business profile from the
-        invoice, AP data, and directory data, so the vendor confirms a profile instead of filling out a form. Every
-        pre-filled field stays editable. The mental model I gave users is "the agent drafts, you confirm."</p>
-      <p>I cut the path from 10+ steps down to 3 before first payment. The team set targets of 39% to 50% completion
-        and 75% to 80% at the password step.</p>
-      <p>Here is the prototype.</p>
-      <div class="feature-video feature-video--panel feature-video--so">
-        <div class="feature-video-frame">
-          <video src="../assets/img/Supplier onboarding/onboarding-agent-proto.mp4"
-            poster="../assets/img/Supplier onboarding/onboarding-agent-proto-poster.jpg" muted playsinline
-            preload="none"
-            aria-label="Onboarding agent prototype: a vendor opens the payment email, sees their $800.00 payment first, confirms a profile the agent pre-filled, then links a bank and chooses payment speed."></video>
-        </div>
-        <button type="button" class="play-toggle" data-label="onboarding agent prototype video"
-          aria-label="Play onboarding agent prototype video">
-          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
-            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
-            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
-          </svg>
-        </button>
-      </div>
     </section>
 
     <nav class="cs-pager" aria-label="Case study navigation">

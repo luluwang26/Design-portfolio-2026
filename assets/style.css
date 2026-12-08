@@ -5310,3 +5310,18 @@ body.lb-open {
     padding: 20px;
   }
 }
+
+/* Where is my money? hero from "New ftu.mov" (2026-12-08): the recording
+   carries its own peach stage, so no frame; play control inside. */
+.feature-video--ftu3 .feature-video-frame {
+  aspect-ratio: 1920 / 1172;
+  background: #FCEDE7;
+  border-radius: 8px;
+}
+
+.feature-video--ftu3 .play-toggle,
+.feature-video--hero.feature-video--ftu3 .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}

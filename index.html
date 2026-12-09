@@ -871,46 +871,20 @@ body.fact-open {
     .about-btn svg { width: 16px; height: 16px; transition: transform .2s var(--ease); }
     .about-btn:hover svg { transform: translateX(2px); }
 
-    .about-panel { position: fixed; inset: 0; z-index: 999; }
-    .about-panel[hidden] { display: none; }
-    .about-backdrop {
-      position: absolute; inset: 0;
-      background-color: #fdfdfd;
-      opacity: .8;
-      backdrop-filter: blur(60px) saturate(1.1);
-      -webkit-backdrop-filter: blur(60px) saturate(1.1);
-      animation: about-fade .2s ease-out both;
-    }
-    @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
-      .about-backdrop { opacity: .94; animation: none; }
-    }
-    .about-sheet {
-      position: absolute; top: 0; right: 0; bottom: 0;
-      width: min(560px, 100%);
+    /* The modal shell (.fact-modal, .fact-backdrop, .fact-dialog, .fact-close)
+       is shared with "A fact about me"; these rules only style its content. */
+    .about-dialog {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: 24px;
       background-color: #f1f0f6;
       background-image:
         radial-gradient(120% 120% at 10% 12%, rgba(196, 172, 232, .05), rgba(196, 172, 232, 0) 55%),
         radial-gradient(120% 120% at 90% 92%, rgba(234, 190, 164, .05), rgba(234, 190, 164, 0) 55%);
-      box-shadow: -16px 0 40px -12px #f1f0f6;
-      overflow-y: auto; overscroll-behavior: contain;
-      padding: 28px 28px 40px;
+      padding: 40px;
       display: flex; flex-direction: column; gap: 16px;
-      animation: about-in .28s var(--ease) both;
     }
-    body.about-open { overflow: hidden; }
-    @keyframes about-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
-    @keyframes about-fade { from { opacity: 0; } to { opacity: .8; } }
-    .about-head { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 4px; }
-    .about-title { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.6px; color: var(--ink); }
-    .about-close {
-      width: 44px; height: 44px; padding: 0;
-      border: 1px solid rgba(255, 255, 255, .7); border-radius: 50%;
-      background: rgba(255, 255, 255, .72); color: var(--ink); cursor: pointer;
-      box-shadow: 0 2px 8px -3px rgba(30, 27, 24, .08);
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .about-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .about-close svg { width: 18px; height: 18px; }
+    .about-title { margin: -16px 64px 8px 4px; min-height: 48px; display: flex; align-items: center; font-size: 22px; font-weight: 600; letter-spacing: -0.6px; color: var(--ink); }
     .about-card {
       background: rgba(255, 255, 255, .72);
       border: 1px solid rgba(255, 255, 255, .6);
@@ -919,13 +893,14 @@ body.fact-open {
       padding: 24px;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .about-lead { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.4; letter-spacing: -0.3px; }
+    .about-fit { display: flex; flex-direction: column; gap: 16px; }
+    .about-lead { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.4; letter-spacing: -0.3px; }
     .about-card p.about-body { margin: 0; font-size: 15px; line-height: 1.6; color: #404040; }
-    .about-card h3 { margin: 0; font-size: 17px; font-weight: 600; }
+    .about-card h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
     .about-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; color: #262626; }
     .about-note { margin: 4px 4px 0; font-size: 14px; line-height: 1.5; color: #5c5a66; }
-    @media (max-width: 620px) { .about-sheet { padding: 20px 16px 32px; } .about-card { padding: 20px; } .about-lead { font-size: 19px; } }
-    @media (prefers-reduced-motion: reduce) { .about-sheet, .about-backdrop { animation: none; } }
+    @media (max-width: 980px) { .about-title { margin: -22px 52px 8px 4px; min-height: 40px; } }
+    @media (max-width: 620px) { .about-title { margin-top: -6px; } .about-dialog { padding: 24px 16px 28px; } .about-card { padding: 20px; } }
   </style>
 </head>
 
@@ -1247,20 +1222,23 @@ body.fact-open {
 
   <footer class="site-footer after">© 2026 Lulu Wang. All rights reserved.</footer>
 
-    <!-- About me — side panel opened from the hero button (or #about). -->
-    <div class="about-panel" id="about-panel" hidden>
-      <div class="about-backdrop" data-about-close></div>
-      <aside class="about-sheet" role="dialog" aria-modal="true" aria-labelledby="about-title">
-        <div class="about-head">
-          <h2 class="about-title" id="about-title">About me</h2>
-          <button type="button" class="about-close" data-about-close aria-label="Close">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
-          </button>
-        </div>
+    <!-- About me — opened from the hero button (or #about). Same modal as "A fact about me". -->
+    <div class="fact-modal" id="about-panel" hidden>
+      <div class="fact-backdrop" data-about-close></div>
+
+      <div class="fact-dialog about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+        <button type="button" class="fact-close" data-about-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+
+        <h2 class="about-title" id="about-title">About me</h2>
 
         <section class="about-card">
           <p class="about-lead">I do my best work when a team knows something is wrong but not why, and doesn’t yet know what to build first.</p>
-          <p class="about-body">In onboarding, that meant tracing why activation stalled instead of polishing the flow we had. In AP payments, it meant mapping the full payment lifecycle and interviewing customers to understand their mental model.</p>
+          <p class="about-body">In onboarding, that meant tracing why activation stalled instead of polishing the flow we had. In AP payments, it meant mapping the full payment lifecycle and interviewing customers to understand their mental model. I deliver multiple potential solutions to each problem, you’ll see interactive prototypes with careful choices on visual hierarchy, color palette, typography and motion.</p>
         </section>
 
         <section class="about-card">
@@ -1268,28 +1246,30 @@ body.fact-open {
           <p class="about-body">I don’t take the problem I’m handed at face value. I started as a solo designer at startups, working with founders without a playbook. At BILL, I worked inside a product trio with regular critique. In both, the habit that mattered most: test the hypothesis against real data before committing to a solution.</p>
         </section>
 
-        <section class="about-card">
-          <h3>Where I’m a strong fit</h3>
-          <ul>
-            <li>Complex B2B workflows no one has mapped end to end</li>
-            <li>A metric is clearly off, but the causes aren’t</li>
-            <li>Many possible solutions, no clear way to prioritize</li>
-            <li>You want a designer accountable for outcomes, end to end</li>
-            <li>The work needs strong usability and real visual quality</li>
-          </ul>
-        </section>
+        <div class="about-fit">
+          <section class="about-card">
+            <h3>Where I’m a strong fit</h3>
+            <ul>
+              <li>Complex B2B workflows no one has mapped end to end;</li>
+              <li>A metric is clearly off, but the causes aren’t;</li>
+              <li>Many possible solutions, no clear way to prioritize;</li>
+              <li>You want a designer accountable for outcomes, end to end;</li>
+              <li>The work needs strong usability and real visual quality.</li>
+            </ul>
+          </section>
 
-        <section class="about-card">
-          <h3>Where I’m probably not the right fit</h3>
-          <ul>
-            <li>The role is mainly visual or production design</li>
-            <li>The problem is defined and the job is execution polish</li>
-            <li>The role is primarily people management</li>
-          </ul>
-        </section>
+          <section class="about-card">
+            <h3>Where I’m probably not the right fit</h3>
+            <ul>
+              <li>The role is mainly visual or production design;</li>
+              <li>The problem is defined and the job is execution polish;</li>
+              <li>The role is primarily people management.</li>
+            </ul>
+          </section>
+        </div>
 
         <p class="about-note">The best way to evaluate me is through my work, and a conversation about your team.</p>
-      </aside>
+      </div>
     </div>
 
     <!-- "A fact about me" — three panels shown in sequence, looping. -->
@@ -1534,13 +1514,13 @@ body.fact-open {
   </script>
 
   <script>
-      // About me side panel: open from the hero button or a #about link.
+      // About me modal: open from the hero button or a #about link.
       (function () {
         var btn = document.getElementById("about-btn");
         var panel = document.getElementById("about-panel");
         if (!btn || !panel) return;
-        var sheet = panel.querySelector(".about-sheet");
-        var closeBtn = panel.querySelector(".about-close");
+        var sheet = panel.querySelector(".about-dialog");
+        var closeBtn = panel.querySelector(".fact-close");
         var lastFocus = null;
 
         function focusables() {
@@ -1549,14 +1529,14 @@ body.fact-open {
         function open() {
           lastFocus = document.activeElement;
           panel.removeAttribute("hidden");
-          document.body.classList.add("about-open");
+          document.body.classList.add("fact-open");
           btn.setAttribute("aria-expanded", "true");
           sheet.scrollTop = 0;
           closeBtn.focus();
         }
         function close() {
           panel.setAttribute("hidden", "");
-          document.body.classList.remove("about-open");
+          document.body.classList.remove("fact-open");
           btn.setAttribute("aria-expanded", "false");
           if (location.hash === "#about") history.replaceState(null, "", location.pathname + location.search);
           if (lastFocus && lastFocus.focus) lastFocus.focus();

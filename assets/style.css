@@ -5330,7 +5330,7 @@ body.lb-open {
    palette (#2D2725 on #F6F6F3), concept videos A/B/C, hero is concept A. */
 .cs-main--hiw2 {
   --cs-accent: #2D2725;
-  --cs-accent-tint: #F6F6F3;
+  --cs-accent-tint: #F8F1F0;
 }
 
 .cs-main--hiw2 .cs-lede {
@@ -5368,7 +5368,7 @@ body.lb-open {
 }
 
 .cs-banner--hiw2 {
-  background: #EFF7F7;
+  background: #F8F1F0;
   padding: 21px 0;
 }
 
@@ -5379,7 +5379,7 @@ body.lb-open {
 
 .feature-video--hiwc .feature-video-frame {
   aspect-ratio: 1920 / 1200;
-  background: #EFF7F7;
+  background: #F8F1F0;
   border-radius: 8px;
 }
 

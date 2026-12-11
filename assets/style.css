@@ -5325,3 +5325,81 @@ body.lb-open {
   bottom: 12px;
   background: rgba(57, 57, 57, 0.55);
 }
+
+/* How it works rebuild per Figma 9717:6042 (2026-12-10): warm neutral
+   palette (#2D2725 on #F6F6F3), concept videos A/B/C, hero is concept A. */
+.cs-main--hiw2 {
+  --cs-accent: #2D2725;
+  --cs-accent-tint: #F6F6F3;
+}
+
+.cs-main--hiw2 .cs-lede {
+  color: #584F4B;
+}
+
+.cs-main--hiw2 .sec-num {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.cs-main--hiw2 .glance-card {
+  border-color: #E5E5E5;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.cs-main--hiw2 .stat-tile {
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.cs-main--hiw2 .quote-card {
+  background: #FAFAFA;
+  border-radius: 8px;
+  padding: 24px 40px;
+}
+
+.cs-main--hiw2 .hiw-caption {
+  margin: 0 0 16px;
+}
+
+.cs-main--hiw2 .hiw-caption strong {
+  font-weight: 600;
+}
+
+.cs-banner--hiw2 {
+  background: #F6F6F3;
+  padding: 21px 0;
+}
+
+.feature-video--hero.feature-video--hiwc {
+  width: min(calc(var(--cs-col) - 48px), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.feature-video--hiwc .feature-video-frame {
+  aspect-ratio: 1920 / 1200;
+  background: #F6F6F3;
+  border-radius: 8px;
+}
+
+.feature-video--hiwc-tall .feature-video-frame {
+  aspect-ratio: 1920 / 1244;
+}
+
+.cs-main--hiw2 .feature-video--hiwc {
+  margin: 0 0 28px;
+}
+
+.feature-video--hiwc .play-toggle,
+.feature-video--hero.feature-video--hiwc .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}
+
+@media (max-width: 600px) {
+  .cs-main--hiw2 .quote-card {
+    padding: 20px;
+  }
+}

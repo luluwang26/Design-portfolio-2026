@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inviting vendors in bulk, without the wait — Lulu Wang</title>
+  <meta name="description"
+    content="Modernizing a legacy workflow that AP teams use to bring hundreds of vendors onto ePayments.">
+  <link rel="stylesheet" href="../assets/style.css?v=153">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23FF4B26'/%3E%3C/svg%3E">
+</head>
+
+<body>
+
+  <header class="cs-nav">
+    <div class="cs-nav-inner">
+      <a class="cs-brand" href="../index.html" aria-label="Home">
+        <img src="../assets/img/Lulu photo.png?v=2" alt="Lulu Wang">
+      </a>
+      <nav class="cs-nav-links" aria-label="Main">
+        <div class="cs-nav-menu">
+          <button type="button" class="cs-nav-trigger" aria-expanded="false" aria-controls="nav-projects">
+            Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <ul class="cs-nav-dropdown" id="nav-projects" hidden>
+            <li><a href="in-product-sales-connect.html">In-Product Sales Connect</a></li>
+            <li><a href="how-it-works-onboarding.html">Product tour in self-serve onboarding</a></li>
+            <li><a href="basic-ftu-redesign.html">Answering “Where is my money?”</a></li>
+            <li><a href="bulk-vendor-invite.html" aria-current="page">Inviting vendors in bulk, without the wait</a></li>
+            <li><a href="check-remediation.html">Rescuing returned checks</a></li>
+            <li><a href="altitude-design-system.html">Marketing website &amp; design system</a></li>
+          </ul>
+        </div>
+        <a href="https://medium.com/@luluwang" target="_blank" rel="noopener me">Writings</a>
+        <a href="../assets/Lulu_Wang_Resume.pdf?v=2" target="_blank" rel="noopener">Resume</a>
+        <a href="https://www.linkedin.com/in/luluwangux/" target="_blank" rel="noopener me">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cs-banner cs-banner--bleed cs-banner--biv">
+      <div class="feature-video feature-video--hero feature-video--biv-hero">
+        <div class="feature-video-frame">
+          <video src="../assets/img/Inviting vendors in bulk, without the wait/web/hero.mp4" poster="../assets/img/Inviting vendors in bulk, without the wait/web/poster-hero.jpg" muted playsinline
+            preload="none" data-autoplay
+            aria-label="The redesigned bulk invite flow, from the Network overview through picking vendors, customizing the email and sending."></video>
+        </div>
+        <button type="button" class="play-toggle" data-label="feature video" aria-label="Play feature video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+  </section>
+
+  <main class="cs-main cs-main--biv">
+
+    <p class="cs-tag">Network Growth · Modernization · Design QA</p>
+    <h1 class="cs-title">Inviting vendors in bulk, without the wait</h1>
+    <p class="cs-lede">Modernizing a legacy workflow that AP teams use to bring hundreds of vendors onto ePayments.</p>
+
+    <section class="glance-card">
+      <span class="chip chip-accent">At a glance</span>
+      <dl class="glance-list">
+        <dt>Summary:</dt>
+        <dd>Bulk invite lets an AP team invite every vendor they still pay by check to accept ePayments, all at once.
+          The legacy flow made customers wait for every page of their vendor list to load, gave them no way to see the
+          email, and always sent it from their personal address. I moved bulk invite into the modernized Network
+          experience, redesigned it for lists of up to 500 vendors, and checked the build myself before release.</dd>
+
+        <dt>Design process:</dt>
+        <dd>Audit of the legacy flow → Modernized Network overview and a three-step invite takeover → Edge cases mapped
+          with PM and engineering → Design QA on the test build, side by side with the design.</dd>
+
+        <dt>Team:</dt>
+        <dd>1 product manager, 1 product designer, 1 front-end engineer, 1 back-end engineer.</dd>
+      </dl>
+      <ul class="biv-list biv-glance-stats">
+        <li>500 Vendors in one paginated invite list, no page-by-page loading;</li>
+        <li>4 Edge cases designed beyond the happy path;</li>
+        <li>5 Build issues caught in my own design QA.</li>
+      </ul>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">01</span>Where it got hard</h2>
+      <p>Every vendor that moves from paper checks to ePayments is a win for the customer and for the network. Bulk
+        invite was the fastest way to make that happen, and one of the oldest screens in the product.</p>
+      <p>The experience failed customers in three ways:</p>
+      <ul class="biv-list">
+        <li><strong>It made them wait.</strong> Every page of the vendor list had to load before selecting a vendor.</li>
+        <li><strong>It hid the email.</strong> After “Send invites” there was no way to preview the email or edit the
+          draft.</li>
+        <li><strong>It spoke for the wrong person.</strong> Not all invites going out from the right user’s email
+          address.</li>
+      </ul>
+      <p>Here is the legacy experience.</p>
+      <div class="feature-video feature-video--panel feature-video--biv">
+        <div class="feature-video-frame">
+          <video src="../assets/img/Inviting vendors in bulk, without the wait/bulk-invite-legacy.mp4" poster="../assets/img/Inviting vendors in bulk, without the wait/web/poster-legacy.jpg" muted playsinline
+            preload="none"
+            aria-label="The legacy bulk invite flow: waiting for every page of vendors to load, then sending without a preview."></video>
+        </div>
+        <button type="button" class="play-toggle" data-label="legacy video" aria-label="Play legacy video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">02</span>The decision I made, and why</h2>
+      <div class="biv-stack">
+        <div class="biv-card">
+          <span class="chip chip-accent">Question &amp; Decision</span>
+          <p class="biv-card-q"><strong>Where should bulk invite live?</strong> Next to the other ways to grow your network. It was buried behind a tab most customers never opened.</p>
+          <p class="biv-card-a"><strong>Decision:</strong> A Network overview page with two cards. Connect holds “Add a vendor” and “Add customer”. Bulk invite holds “Invite vendors”, which opens a focused full-screen takeover.</p>
+        </div>
+        <div class="biv-card">
+          <span class="chip chip-accent">Question &amp; Decision</span>
+          <p class="biv-card-q"><strong>How do you pick from 500 vendors without waiting for 500 rows?</strong> Most of the list is noise. Only vendors who aren’t yet connected can be invited, and a filter panel slows people down.</p>
+          <p class="biv-card-a"><strong>Decision:</strong> Load the invite-eligible set (up to 500) at once, pre-filtered to “not connected”, and page it 15 by default and load the rest behind the scene. The only visible filter is vendor name. Use a running count (“1–15 of 152 invite-eligible vendors”).</p>
+        </div>
+        <div class="biv-card">
+          <span class="chip chip-accent">Question &amp; Decision</span>
+          <p class="biv-card-q"><strong>Who should the invite come from, and can I see it first?</strong> From someone the vendor recognizes. That isn’t always the person clicking send.</p>
+          <p class="biv-card-a"><strong>Decision:</strong> A “From” dropdown that defaults to the person who started the invite and lists every user in the organization. Subject and message are editable, with an option to save them as the default. A preview step shows the exact email before “Send now”.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">03</span>The redesign</h2>
+      <div class="feature-video feature-video--panel feature-video--biv">
+        <div class="feature-video-frame">
+          <video src="../assets/img/Inviting vendors in bulk, without the wait/bulk-invite-redesign.mp4" poster="../assets/img/Inviting vendors in bulk, without the wait/web/poster-redesign.jpg" muted playsinline
+            preload="none"
+            aria-label="The redesigned flow: the Network overview, a paginated list of invite-eligible vendors, a customizable email and a preview before sending."></video>
+        </div>
+        <button type="button" class="play-toggle" data-label="redesign video" aria-label="Play redesign video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">04</span>The edge cases</h2>
+      <p>A bulk action fails in bulk, so I mapped what could go wrong with PM and engineering before polishing the
+        happy path:</p>
+      <ul class="biv-list">
+        <li><strong>A vendor has no email on file.</strong> The batch isn’t blocked. A banner says how many will be
+          invited and how many can’t be, and the missing address can be typed inline without leaving the flow.</li>
+        <li><strong>Security.</strong> Bulk invite sends email on the company’s behalf, so the page stays behind MFA,
+          as it was before.</li>
+        <li><strong>Many recipients.</strong> Emails go out one by one, so vendors never see each other’s names or
+          addresses. The UI says so right under the recipient list.</li>
+        <li><strong>After sending.</strong> The confirmation explains what the vendor does next, and the vendor list
+          gains a “network status = pending” filter so the team can follow up.</li>
+      </ul>
+      <figure class="cs-figure biv-shot biv-shot--bordered">
+        <img src="../assets/img/Inviting vendors in bulk, without the wait/new-missing-email.png"
+          alt="The invite step with one vendor missing an email: a banner says one vendor will be invited and one can’t be, and an inline field lets you type the missing address."
+          width="1440" height="936">
+      </figure>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">05</span>Design QA</h2>
+      <p>Before release I tested the build myself on the test environment, screen by screen next to the design, and
+        logged five issues for engineering.</p>
+      <div class="biv-stack">
+        <div class="biv-card">
+          <span class="chip chip-accent">QA note</span>
+          <p class="biv-card-q"><strong>“I missed this in design. Can we add the number of recipients in the
+              subtext?”</strong></p>
+          <p class="biv-card-a">With a long recipient list, the To field cut off and nobody could tell how many vendors
+            they were about to email. I updated the design to lead with the count (“44 recipients…”), and engineering
+            shipped the fix.</p>
+          <figure class="cs-figure biv-shot biv-shot--shadow">
+            <img src="../assets/img/Inviting vendors in bulk, without the wait/receipent email explainor.png"
+              alt="The customize step: a From dropdown, a To field with “44 recipients” in its subtext, and an editable subject and message."
+              width="1440" height="930">
+          </figure>
+        </div>
+        <div class="biv-card">
+          <span class="chip chip-accent">QA note</span>
+          <p class="biv-card-q"><strong>“When the number of recipients is large, we should only show 1 line.”</strong></p>
+          <p class="biv-card-a">The preview listed every recipient email address all at once, so the email itself fell
+            below the fold. Now the preview shows one line ending in “…”, plus the count.</p>
+          <figure class="cs-figure biv-shot biv-shot--shadow biv-shot--full">
+            <img src="../assets/img/Inviting vendors in bulk, without the wait/web/recipient-email-issue-blurred.png"
+              alt="The test build’s preview step, where a wall of recipient addresses (blurred here) pushed the email below the fold."
+              width="1879" height="840">
+          </figure>
+          <figure class="cs-figure biv-shot biv-shot--shadow">
+            <img src="../assets/img/Inviting vendors in bulk, without the wait/new-preview.png"
+              alt="The fixed preview: one line of recipients plus the count, followed by the full email."
+              width="1440" height="1049">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">06</span>What changed</h2>
+      <p>Customers now go from the Network overview to a sent batch in three steps, without waiting for their whole
+        vendor list to load. They can see, edit and preview the email, and send it in the name of the colleague the
+        vendor actually works with. The flow now matches the rest of the modernized app, so the next team to touch
+        Network starts from current components rather than legacy screens.</p>
+      <div class="biv-table-wrap">
+        <table class="biv-table">
+          <thead>
+            <tr><th scope="col">Capability</th><th scope="col">Before</th><th scope="col">After</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Start selecting vendors</th><td>After every page loads</td><td>Right away, 15 per page</td></tr>
+            <tr><th scope="row">Preview the email</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Choose the sender</th><td>Always the current user</td><td>Any user in the organization</td></tr>
+            <tr><th scope="row">Vendor missing an email</th><td>Silently skipped</td><td>Flagged, fixable inline</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>One question stayed open, and I raised it as a design-system issue rather than a one-off fix: vendor logos are
+        often rectangular, but the network avatar is a circle. Cropping them made companies hard to recognize. Since
+        every network surface has the same problem, it needs one answer in the system, not a patch on each screen.</p>
+    </section>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a class="pager-link prev" href="basic-ftu-redesign.html">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">Answering “Where is my money?”</span>
+      </a>
+      <a class="pager-link next" href="check-remediation.html">
+        <span class="pager-dir">Next →</span>
+        <span class="pager-title">Rescuing returned checks</span>
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">© 2026 Lulu Wang. All rights reserved.</footer>
+
+  <!-- Lightbox: declared before the script that wires it up. -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-lb-close></div>
+    <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Enlarged image">
+      <button type="button" class="lightbox-close" data-lb-close aria-label="Close image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+      <img class="lightbox-img" id="lightbox-img" alt="">
+    </div>
+  </div>
+
+  <script>
+    // Feature videos, after Mercury's marketing site: each rests on a still frame
+    // and plays inline, muted. One button toggles play and pause and its label
+    // follows suit; clicking the video does the same. Only one runs at a time.
+    //
+    // Hero videos (data-autoplay) start on their own when the page loads, unless
+    // the visitor's system asks for reduced motion. Nothing loops: when a video
+    // finishes, load() resets it to its still (the poster) and the button goes
+    // back to Play. That reset is why autoplay is started here rather than by the
+    // autoplay attribute, which would make load() set it running again.
+    (function () {
+      var players = document.querySelectorAll('.feature-video');
+      var videos = document.querySelectorAll('.feature-video video');
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      Array.prototype.forEach.call(players, function (box) {
+        var video = box.querySelector('video');
+        var btn = box.querySelector('.play-toggle');
+        if (!video || !btn) return;
+        var label = btn.getAttribute('data-label') || 'video';
+
+        function sync() {
+          var playing = !video.paused && !video.ended;
+          btn.setAttribute('data-state', playing ? 'playing' : 'paused');
+          btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + label);
+        }
+
+        function start() {
+          Array.prototype.forEach.call(videos, function (v) {
+            if (v !== video && !v.paused) v.pause();
+          });
+          var attempt = video.play();
+          if (attempt && attempt.catch) attempt.catch(sync);
+        }
+
+        function toggle() {
+          if (video.paused) { start(); } else { video.pause(); }
+        }
+
+        btn.addEventListener('click', toggle);
+        video.addEventListener('click', toggle);
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        video.addEventListener('ended', function () {
+          video.load();
+          sync();
+        });
+        sync();
+
+        if (video.hasAttribute('data-autoplay') && !reduceMotion) start();
+      });
+    })();
+  </script>
+
+  <script>
+    // Projects dropdown. Click-toggle rather than :hover, so it works on touch
+    // and from the keyboard; Esc and an outside click both close it.
+    (function () {
+      var menu = document.querySelector('.cs-nav-menu');
+      if (!menu) return;
+      var trigger = menu.querySelector('.cs-nav-trigger');
+      var list = menu.querySelector('.cs-nav-dropdown');
+      if (!trigger || !list) return;
+
+      function setOpen(open) {
+        trigger.setAttribute('aria-expanded', String(open));
+        if (open) { list.removeAttribute('hidden'); } else { list.setAttribute('hidden', ''); }
+      }
+
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(trigger.getAttribute('aria-expanded') !== 'true');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!menu.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    // These sheets are dense reference material, so click any of them to view
+    // it at 80% of the viewport width.
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      if (!lb || !lbImg) return;
+      var closeBtn = lb.querySelector('.lightbox-close');
+      var lastFocus = null;
+
+      var targets = document.querySelectorAll('.cs-section figure img');
+      Array.prototype.forEach.call(targets, function (img) {
+        img.classList.add('zoomable');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Enlarge image: ' + (img.alt || 'image'));
+        img.addEventListener('click', function () { open(img); });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+        });
+      });
+
+      function open(img) {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+        lastFocus = document.activeElement;
+        lb.removeAttribute('hidden');
+        document.body.classList.add('lb-open');
+        closeBtn.focus();
+      }
+
+      function close() {
+        lb.setAttribute('hidden', '');
+        document.body.classList.remove('lb-open');
+        lbImg.removeAttribute('src');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      lb.addEventListener('click', function (e) {
+        if (e.target.closest('[data-lb-close]')) close();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (lb.hasAttribute('hidden')) return;
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+      });
+    })();
+  </script>
+
+
+    <!-- Cloudflare Web Analytics -->
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "bb018103d6134490886ee10538300744"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+
+</html>

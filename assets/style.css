@@ -5480,3 +5480,206 @@ body.lb-open {
   width: min(288px, 100%);
   margin: 0 auto;
 }
+
+/* Bulk vendor invite per Figma 11553:37988 (2026-12-11): "Inviting vendors in
+   bulk, without the wait". Sage band behind the hero recording; question and
+   QA cards share one bordered card style. */
+.cs-main--biv {
+  --cs-accent: #61977F;
+  --cs-accent-tint: #E1ECE7;
+}
+
+.cs-main--biv .cs-tag {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #584F4B;
+  margin-bottom: 16px;
+}
+
+.cs-main--biv .cs-lede {
+  color: #584F4B;
+}
+
+.cs-main--biv .sec-num {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.cs-main--biv .glance-card {
+  border-color: #E5E5E5;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.cs-main--biv .biv-list {
+  padding-left: 24px;
+}
+
+.cs-main--biv .biv-list li {
+  margin-bottom: 0;
+}
+
+.cs-main--biv .biv-list strong {
+  font-weight: 600;
+}
+
+.cs-main--biv .biv-glance-stats {
+  margin: 0;
+}
+
+.cs-banner--biv {
+  background: #E1ECE7;
+  padding: 54px 0;
+}
+
+.feature-video--hero.feature-video--biv-hero {
+  width: min(719px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.feature-video--biv-hero .feature-video-frame {
+  aspect-ratio: 1920 / 1196;
+  background: #E1ECE7;
+  border-radius: 8px;
+}
+
+.feature-video--biv {
+  margin: 0;
+}
+
+.feature-video--biv .feature-video-frame {
+  aspect-ratio: 1920 / 1080;
+  background: #FFFFFF;
+  border-radius: 8px;
+}
+
+.feature-video--biv .play-toggle,
+.feature-video--hero.feature-video--biv-hero .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}
+
+.biv-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.biv-card {
+  border: 1px solid #CFCFCF;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cs-main .biv-card p {
+  margin: 0;
+}
+
+.cs-main .biv-card-a {
+  color: #262626;
+}
+
+.biv-card .cs-figure {
+  margin: 0;
+  width: 100%;
+}
+
+/* Screenshots carry a thin grey margin from the capture; crop it the way the
+   Figma frames do. */
+.biv-shot {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.cs-main .biv-shot img {
+  width: 102%;
+  max-width: none;
+  margin: -1.4% -1%;
+  border-radius: 0;
+}
+
+.biv-shot--bordered {
+  border: 1px solid #D4D4D4;
+  margin: 12px 0 0;
+}
+
+.biv-shot--shadow {
+  box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+}
+
+.biv-shot--full {
+  border-radius: 0;
+}
+
+.cs-main .biv-shot--full img {
+  width: 100%;
+  margin: 0;
+}
+
+.biv-table-wrap {
+  max-width: 593px;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 0 18px;
+}
+
+.biv-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.biv-table th,
+.biv-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #E5E5E5;
+  vertical-align: middle;
+}
+
+.biv-table tbody tr:last-child th,
+.biv-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.biv-table thead th:first-child {
+  width: 32%;
+}
+
+.biv-table thead th:nth-child(2) {
+  width: 30%;
+}
+
+.biv-table thead th {
+  background: #F5F5F5;
+  font-weight: 600;
+  color: #171717;
+}
+
+.biv-table tbody th {
+  font-weight: 500;
+  color: #171717;
+  width: 32%;
+}
+
+.biv-table tbody td:nth-child(2) {
+  color: #404040;
+  width: 30%;
+}
+
+.biv-table tbody td:last-child {
+  color: #171717;
+}
+
+.biv-table tbody tr:nth-child(even) {
+  background: #FAFAFA;
+}

@@ -333,8 +333,10 @@
 }
     #altitude-design-system .post-media { background: #E7F1FE; }
     #check-remediation .post-media { background: #F6ECF5; }
+    #bulk-vendor-invite .post-media { background: #E1ECE7; }
     #check-remediation .post-media img,
     #basic-ftu-redesign .post-media img,
+    #bulk-vendor-invite .post-media img,
     #altitude-design-system .post-media img {
   width: auto;
   max-width: calc(100% - 40px);
@@ -437,6 +439,7 @@
     .post-card:nth-child(4) { --delay: .8s; }
     .post-card:nth-child(5) { --delay: 1s; }
     .post-card:nth-child(6) { --delay: 1.2s; }
+    .post-card:nth-child(7) { --delay: 1.4s; }
 
     @keyframes card-fade { from { opacity: 0; } }
     @keyframes card-rise { from { translate: 0 40px; } }
@@ -1022,6 +1025,28 @@ body.fact-open {
               </div>
             </a>
           </article>
+          <article class="post-card" id="bulk-vendor-invite">
+            <a class="post-card-link" href="work/bulk-vendor-invite.html">
+              <div class="post-media">
+                <img src="assets/img/Inviting vendors in bulk, without the wait/hero-sm.png" alt="The redesigned bulk invite flow for bringing vendors onto ePayments" />
+              </div>
+              <div class="post-content">
+                <p class="post-tag">Network Growth · Modernization · Design QA</p>
+                <div class="post-headrow">
+                  <h3 class="post-title">Inviting vendors in bulk, without the wait</h3>
+                  <span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg></span>
+                </div>
+                <div class="post-badges">
+                  <span class="badge">500 vendors per invite</span>
+                  <span class="badge">5 build issues caught in QA</span>
+                </div>
+              </div>
+            </a>
+          </article>
           <article class="post-card" id="check-remediation">
             <a class="post-card-link" href="work/check-remediation.html">
               <div class="post-media">
@@ -1041,40 +1066,6 @@ body.fact-open {
                 <div class="post-badges">
                   <span class="badge">+20% remediation rate</span>
                   <span class="badge">2x checks fixed</span>
-                </div>
-              </div>
-            </a>
-          </article>
-          <article class="post-card" id="trust-in-search">
-            <a class="post-card-link" href="work/trust-in-search.html">
-              <div class="post-media">
-                <img
-                  src="assets/img/Trust in search/hero-small.png?v=3"
-                  alt="Adding a vendor from an uploaded invoice: the assistant finds a likely network match and shows the evidence for it"
-                />
-              </div>
-              <div class="post-content">
-                <p class="post-tag">
-                  Vendor Search · Network Growth · A/B test
-                </p>
-                <div class="post-headrow">
-                  <h3 class="post-title">Trust in “Who am I paying?”</h3>
-                  <span class="post-arrow" aria-hidden="true"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" /></svg
-                  ></span>
-                </div>
-                <div class="post-badges">
-                  <span class="badge">3+ experiments</span>
-                  <span class="badge">50%+ success rate target</span>
                 </div>
               </div>
             </a>

@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Altitude Networks Design System — Lulu Wang</title>
+  <title>Marketing website &amp; design system — Lulu Wang</title>
   <meta name="description"
     content="The central place for documenting design decisions: visual style and code. Proposing and building ANDS, Altitude Networks' first design system.">
-  <link rel="stylesheet" href="../assets/style.css?v=150">
+  <link rel="stylesheet" href="../assets/style.css?v=152">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
             <li><a href="basic-ftu-redesign.html">Answering “Where is my money?”</a></li>
             <li><a href="check-remediation.html">Rescuing returned checks</a></li>
             <li><a href="trust-in-search.html">Trust in “Who am I paying?”</a></li>
-            <li><a href="altitude-design-system.html" aria-current="page">Altitude Networks Design System</a></li>
+            <li><a href="altitude-design-system.html" aria-current="page">Marketing website &amp; design system</a></li>
           </ul>
         </div>
         <a href="https://medium.com/@luluwang" target="_blank" rel="noopener me">Writings</a>
@@ -47,54 +47,102 @@
     </div>
   </header>
 
-  <section class="cs-banner cs-banner--bleed cs-banner--azure">
-    <img src="../assets/img/ANDS/ANDS-hero.png"
-      alt="The ANDS component library — buttons, inputs, filters and notifications laid out as a shared reference."
-      width="4320" height="1668">
+  <section class="cs-banner cs-banner--bleed cs-banner--ands2">
+    <img src="../assets/img/Altitude networks/hero-lg.png"
+      alt="The Altitude Networks marketing homepage beside the ANDS basic component sheet."
+      width="3336" height="1251">
   </section>
 
-  <main class="cs-main cs-main--azure">
+  <main class="cs-main cs-main--azure cs-main--ands2">
 
-    <p class="cs-tag">Design System · Altitude Networks · 0 → 1</p>
-    <h1 class="cs-title">Altitude Networks Design System</h1>
+    <h1 class="cs-title">Marketing website &amp; design system</h1>
     <p class="cs-lede">The central place for documenting design decisions: visual style and code.</p>
 
     <section class="glance-card">
       <span class="chip chip-accent">At a glance</span>
       <dl class="glance-list">
         <dt>Summary:</dt>
-        <dd>As we see many UI components and marketing copies that are used multiple times, I proposed to create a
-          design system for the company. The effort is well received by all stakeholders.</dd>
-
-        <dt>Design process:</dt>
-        <dd>Propose the structure of Altitude Networks Design System (ANDS) → Propose the roadmap → Creating the
-          component library in Figma, design guidelines in Notion, connect to code in Storybook.</dd>
+        <dd>I worked as the founding designer for a cybersecurity start-up in 2019, and designed this marketing website
+          as well as the design system. Animations were made by hand in After Effects, prototypes were built in Figma,
+          components stored in Notion.</dd>
 
         <dt>Team:</dt>
-        <dd>1 product designer, 1 front-end engineer, 1 customer success manager.</dd>
+        <dd>2 founders, 1 product designer, 1 front-end engineer.</dd>
       </dl>
 
-      <div class="stat-row">
+      <div class="stat-row stat-row--two">
         <div class="stat-tile">
-          <span class="stat-num">4 wks</span>
-          <span class="stat-label">Structure, roadmap, and stakeholder buy-in</span>
+          <span class="stat-num">2 months</span>
+          <span class="stat-label">From interview to prototype (marketing website), ready for dev hand-off</span>
         </div>
         <div class="stat-tile">
-          <span class="stat-num">8+ mo</span>
-          <span class="stat-label">Ongoing build</span>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-num">1/2 day/wk</span>
+          <span class="stat-num">4 hours/wk</span>
           <span class="stat-label">Sustained, dedicated investment alongside product work</span>
         </div>
       </div>
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">01</span>What is Altitude Networks Design System (ANDS)?</h2>
+      <h2><span class="sec-num">01</span>Marketing website</h2>
+      <p>I started with a series of interviews of the founders to understand the mission of the site, use cases, look
+        and feel. Then I created multiple moodboards, the whole process was collaborative. When we are set on color
+        palette, typography, and animation ideas, I prototyped in Figma. It’s been a while since the creation of the
+        site and I don’t have a copy of the process. Here are the snapshots of the implemented site.</p>
+      <div class="feature-video feature-video--panel feature-video--ands">
+        <div class="feature-video-frame">
+          <video src="../assets/img/Altitude networks/web/homepage.mp4" poster="../assets/img/Altitude networks/web/poster-homepage.jpg" muted playsinline
+            preload="none"
+            aria-label="The Altitude Networks marketing homepage, scrolling through its animated hero and product sections."></video>
+        </div>
+        <button type="button" class="play-toggle" data-label="homepage video" aria-label="Play homepage video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <div class="feature-video feature-video--panel feature-video--ands">
+        <div class="feature-video-frame">
+          <video src="../assets/img/Altitude networks/web/offboarding.mp4" poster="../assets/img/Altitude networks/web/poster-offboarding.jpg" muted playsinline
+            preload="none"
+            aria-label="The offboarding page of the Altitude Networks marketing site."></video>
+        </div>
+        <button type="button" class="play-toggle" data-label="offboarding video" aria-label="Play offboarding video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <div class="feature-video feature-video--panel feature-video--ands">
+        <div class="feature-video-frame">
+          <video src="../assets/img/Altitude networks/web/dashboard.mp4" poster="../assets/img/Altitude networks/web/poster-dashboard.jpg" muted playsinline
+            preload="none"
+            aria-label="The dashboard page of the Altitude Networks marketing site."></video>
+        </div>
+        <button type="button" class="play-toggle" data-label="dashboard video" aria-label="Play dashboard video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="sec-num">02</span>Design system structure</h2>
       <p>Design System is the central place for documenting design decisions. It improves and sustains a team's shared
         understanding of visual style through design, code, and other interdisciplinary handoffs.</p>
-      <figure class="cs-figure">
+      <figure class="cs-figure cs-figure--ands-structure">
         <img src="../assets/img/ANDS/ANDS.png"
           alt="The structure of ANDS: content, component library in Figma, Storybook, and principles — each listing the tokens, components and guidelines it covers."
           width="1599" height="2050">
@@ -102,33 +150,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">02</span>The Benefits of ANDS</h2>
-      <div class="cs-split cs-split--even">
-        <div>
-          <p>For frontend devs, it provides a documented reusable codebase.</p>
-          <p>For graphic designers and UX designers, it keeps the visuals, UI, and interactions of the product
-            coherent.</p>
-          <p>For copy writers, the content style guide keeps the copy fits into our branding.</p>
-        </div>
-        <figure class="cs-figure">
-          <img src="../assets/img/ANDS/ANDS-structure.png"
-            alt="ANDS branching into UI design, graphic design, frontend implementation, and marketing."
-            width="966" height="768">
-        </figure>
-      </div>
-    </section>
-
-    <section class="cs-section">
-      <h2><span class="sec-num">03</span>ANDS Implementation Roadmap</h2>
-      <figure class="cs-figure">
-        <img src="../assets/img/ANDS/ANDS-roadmap.png"
-          alt="The 2021 implementation roadmap: design tokens, design guidelines, accessibility, content, Storybook implementation, and ongoing component library maintenance."
-          width="1923" height="954">
-      </figure>
-    </section>
-
-    <section class="cs-section">
-      <h2><span class="sec-num">04</span>Initial Set of Design Tokens</h2>
+      <h2><span class="sec-num">03</span>Initial Set of Design Tokens</h2>
       <figure class="cs-figure">
         <img src="../assets/img/ANDS/ANDS-tokens.png"
           alt="The initial token set: typography, icons, colors, surface, grid and spacing, and radius."
@@ -137,7 +159,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">05</span>Basic Components</h2>
+      <h2><span class="sec-num">04</span>Basic Components</h2>
       <figure class="cs-figure">
         <img src="../assets/img/ANDS/ANDS-basic components.png"
           alt="Basic components: buttons, inputs, filters, notifications, cards, navigation, and tables."
@@ -146,7 +168,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">06</span>More Complex Components</h2>
+      <h2><span class="sec-num">05</span>More Complex Components</h2>
       <figure class="cs-figure">
         <img src="../assets/img/ANDS/ANDS-complex components.png"
           alt="Complex components: file permission editing, risk resolution, the file inspector, and spotlight views."
@@ -155,26 +177,21 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="sec-num">07</span>Design tokens for front-end codebase (Notion)</h2>
-      <div class="cs-split cs-split--narrow-left">
-        <figure class="cs-figure">
-          <img src="../assets/img/ANDS/ANDS-codebase.png"
-            alt="The token documentation in Notion — name, description and value for text, border and font-family tokens."
-            width="1009" height="1868">
-        </figure>
-        <div>
-          <p>Design tokens are named entities that store visual design attributes, they are absolute values used within
-            components. Altitude Networks Design System (ANDS) follows the naming system below for our tokens.</p>
-          <p><strong><em>Domain-Component-Category-Variant-State-Mode</em></strong></p>
-          <p>For example, the design token for primary button hover color used in app will be named as:</p>
-          <p><strong><em>$flavious-button-primary-icontext-hover-ondark</em></strong><br>which maps to #0167DC.</p>
-          <p>I completed the entire design token used in our application, and worked with the front-end developers to
-            include it in the codebase.</p>
-          <p>(Inspired by Nathan Curtis' article: <a
-              href="https://medium.com/eightshapes-llc/naming-tokens-in-design-systems-9e86c7444676" target="_blank"
-              rel="noopener">Naming Tokens in Design Systems</a>.)</p>
-        </div>
-      </div>
+      <h2><span class="sec-num">06</span>Design tokens for front-end codebase (Notion)</h2>
+      <p>Design tokens are named entities that store visual design attributes, they are absolute values used within
+        components. Altitude Networks Design System (ANDS) follows the naming system below for our tokens.</p>
+      <p class="ands-token-rule"><em>Domain-Component-Category-Variant-State-Mode</em></p>
+      <p>For example, the design token for primary button hover color used in app will be named as:<br>
+        <em class="ands-token-name">$flavious-button-primary-icontext-hover-ondark</em><br>which maps to #0167DC.</p>
+      <p>I completed the entire design token used in our application, and worked with the front-end developers to
+        include it in the codebase. (Inspired by Nathan Curtis' article: <a
+          href="https://medium.com/eightshapes-llc/naming-tokens-in-design-systems-9e86c7444676" target="_blank"
+          rel="noopener">Naming Tokens in Design Systems</a>.)</p>
+      <figure class="cs-figure cs-figure--ands-codebase">
+        <img src="../assets/img/ANDS/ANDS-codebase.png"
+          alt="The token documentation in Notion — name, description and value for text, border and font-family tokens."
+          width="1009" height="1868">
+      </figure>
     </section>
 
     <nav class="cs-pager" aria-label="Case study navigation">
@@ -202,6 +219,61 @@
       <img class="lightbox-img" id="lightbox-img" alt="">
     </div>
   </div>
+
+  <script>
+    // Feature videos, after Mercury's marketing site: each rests on a still frame
+    // and plays inline, muted. One button toggles play and pause and its label
+    // follows suit; clicking the video does the same. Only one runs at a time.
+    //
+    // Hero videos (data-autoplay) start on their own when the page loads, unless
+    // the visitor's system asks for reduced motion. Nothing loops: when a video
+    // finishes, load() resets it to its still (the poster) and the button goes
+    // back to Play. That reset is why autoplay is started here rather than by the
+    // autoplay attribute, which would make load() set it running again.
+    (function () {
+      var players = document.querySelectorAll('.feature-video');
+      var videos = document.querySelectorAll('.feature-video video');
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      Array.prototype.forEach.call(players, function (box) {
+        var video = box.querySelector('video');
+        var btn = box.querySelector('.play-toggle');
+        if (!video || !btn) return;
+        var label = btn.getAttribute('data-label') || 'video';
+
+        function sync() {
+          var playing = !video.paused && !video.ended;
+          btn.setAttribute('data-state', playing ? 'playing' : 'paused');
+          btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + label);
+        }
+
+        function start() {
+          Array.prototype.forEach.call(videos, function (v) {
+            if (v !== video && !v.paused) v.pause();
+          });
+          var attempt = video.play();
+          if (attempt && attempt.catch) attempt.catch(sync);
+        }
+
+        function toggle() {
+          if (video.paused) { start(); } else { video.pause(); }
+        }
+
+        btn.addEventListener('click', toggle);
+        video.addEventListener('click', toggle);
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        video.addEventListener('ended', function () {
+          video.load();
+          sync();
+        });
+        sync();
+
+        if (video.hasAttribute('data-autoplay') && !reduceMotion) start();
+      });
+    })();
+  </script>
 
   <script>
     // Projects dropdown. Click-toggle rather than :hover, so it works on touch

@@ -5403,3 +5403,80 @@ body.lb-open {
     padding: 20px;
   }
 }
+
+/* Altitude rebuild per Figma 10453:9127 (2026-12-11): "Marketing website &
+   design system". Hero is a transparent composite (homepage + component
+   sheet) on the azure band; site recordings sit in bordered frames. */
+.cs-banner--ands2 {
+  background: #E7F1FE;
+  padding: 67px 0;
+}
+
+.cs-banner--ands2 img {
+  width: min(1112px, calc(100% - 48px));
+  max-width: none;
+}
+
+.cs-main--ands2 {
+  --cs-accent: #0177FF;
+}
+
+.cs-main--ands2 .sec-num {
+  color: #0F77F8;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.cs-main--ands2 .glance-card {
+  border-color: #E5E5E5;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.cs-main--ands2 .stat-tile {
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.cs-main--ands2 .stat-row {
+  gap: 24px;
+}
+
+.feature-video--ands {
+  margin: 0 0 16px;
+}
+
+.feature-video--ands .feature-video-frame {
+  aspect-ratio: 1920 / 968;
+  background: #FFFFFF;
+  border: 1px solid #D4D4D4;
+  border-radius: 8px;
+}
+
+.feature-video--ands .play-toggle {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(57, 57, 57, 0.55);
+}
+
+.cs-figure--ands-structure img {
+  width: min(372px, 100%);
+  margin: 0 auto;
+}
+
+.cs-main--ands2 .ands-token-rule em {
+  font-weight: 600;
+}
+
+.cs-main--ands2 .ands-token-name {
+  font-weight: 500;
+}
+
+.cs-figure--ands-codebase {
+  margin-top: 40px;
+}
+
+.cs-figure--ands-codebase img {
+  width: min(288px, 100%);
+  margin: 0 auto;
+}

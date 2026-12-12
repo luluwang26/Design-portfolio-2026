@@ -323,20 +323,22 @@
     #trust-in-search .post-media {
   background: #EBE7E3;
 }
-    #how-it-works-onboarding .post-media { background: #F8F1F0; }
-    #how-it-works-onboarding .post-media img {
-  width: auto;
-  max-width: calc(100% - 40px);
-  height: calc(100% - 40px);
-  object-fit: contain;
-  border-radius: 4px;
-}
+    #how-it-works-onboarding .post-media { background: #FEEFDA; }
     #altitude-design-system .post-media { background: #E7F1FE; }
     #check-remediation .post-media { background: #F6ECF5; }
     #bulk-vendor-invite .post-media { background: #E1ECE7; }
+    /* Card images match the Sales Connect one: 280px wide, centred. */
+    #how-it-works-onboarding .post-media img,
     #check-remediation .post-media img,
     #basic-ftu-redesign .post-media img,
-    #bulk-vendor-invite .post-media img,
+    #bulk-vendor-invite .post-media img {
+  width: 280px;
+  max-width: calc(100% - 40px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+    /* Wide, short composite: fills the card instead. */
     #altitude-design-system .post-media img {
   width: auto;
   max-width: calc(100% - 40px);
@@ -1050,8 +1052,8 @@ body.fact-open {
           <article class="post-card" id="check-remediation">
             <a class="post-card-link" href="work/check-remediation.html">
               <div class="post-media">
-                <img src="assets/img/Check remediation/hero-sm.png"
-                  alt="Payments Out in the legacy experience: returned checks voiding in one to seven days, each with only a Void action" />
+                <img src="assets/img/Check remediation/hero-sm.png?v=2"
+                  alt="Payments out in the new design: one check already fixed and pending reissue, the others voiding in one to four days with a Fix now button" />
               </div>
               <div class="post-content">
                 <p class="post-tag">Payments · Remediation · Shipped to GA</p>

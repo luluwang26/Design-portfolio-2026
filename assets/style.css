@@ -4787,6 +4787,22 @@ body.lb-open {
   background: rgba(57, 57, 57, 0.55);
 }
 
+/* 2026-12-11 hero: an edge-to-edge app recording with no baked margin, so it
+   sits smaller on the plum band (Figma 11659:37330). */
+.cs-banner--cr2 {
+  padding: 34px 0;
+}
+
+.feature-video--hero.feature-video--cr2 {
+  width: min(714px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.feature-video--cr2 .feature-video-frame {
+  aspect-ratio: 1920 / 1312;
+  background: #FFFFFF;
+}
+
 /* Pull quote set as a grey card with a rule, per the design. */
 .cs-quote--card {
   background: #FAFAFA;
@@ -5326,11 +5342,11 @@ body.lb-open {
   background: rgba(57, 57, 57, 0.55);
 }
 
-/* How it works rebuild per Figma 9717:6042 (2026-12-10): warm neutral
-   palette (#2D2725 on #F6F6F3), concept videos A/B/C, hero is concept A. */
+/* How it works rebuild per Figma 9717:6042 (2026-12-10): amber
+   palette (#C57D14 on #FFEDD3, band #FEEFDA; recoloured 2026-12-11), concept videos A/B/C, hero is concept A. */
 .cs-main--hiw2 {
-  --cs-accent: #2D2725;
-  --cs-accent-tint: #F8F1F0;
+  --cs-accent: #C57D14;
+  --cs-accent-tint: #FFEDD3;
 }
 
 .cs-main--hiw2 .cs-lede {
@@ -5368,7 +5384,7 @@ body.lb-open {
 }
 
 .cs-banner--hiw2 {
-  background: #F8F1F0;
+  background: #FEEFDA;
   padding: 21px 0;
 }
 
@@ -5379,7 +5395,7 @@ body.lb-open {
 
 .feature-video--hiwc .feature-video-frame {
   aspect-ratio: 1920 / 1200;
-  background: #F8F1F0;
+  background: #FEEFDA;
   border-radius: 8px;
 }
 

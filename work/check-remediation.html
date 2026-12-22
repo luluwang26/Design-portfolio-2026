@@ -7,7 +7,7 @@
   <title>Rescuing returned checks — Lulu Wang</title>
   <meta name="description"
     content="An opinionated, self-service workflow that lets AP customers fix returned checks in the product instead of letting the payment quietly fail.">
-  <link rel="stylesheet" href="../assets/style.css?v=154">
+  <link rel="stylesheet" href="../assets/style.css?v=156">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -74,21 +74,12 @@
 
     <section class="glance-card">
       <span class="chip chip-accent">At a glance</span>
-      <dl class="glance-list">
-        <dt>Summary:</dt>
-        <dd>When a paper check comes back undelivered, almost always because of a wrong vendor address, AP customers were
-          left with a failed payment, an unpaid vendor and no way to fix it in the product. I designed an opinionated,
-          end-to-end workflow that walks them through the fix in the order experts use: correct the address, then
-          reissue.</dd>
-
-        <dt>Design process:</dt>
-        <dd>Audit of the legacy experience → customer call, journey-map research → every address-validation outcome
-          mapped to a user story with engineering → concept flows → a full-day walkthrough with PM and engineering →
-          shipped in two phases.</dd>
-
-        <dt>Team:</dt>
-        <dd>1 product manager, 1 product designer, 1 front-end engineer, 1 back-end engineer.</dd>
-      </dl>
+      <p class="glance-summary">When a paper check came back undelivered, customers heard about it by email and then had to chase a fix through
+        support. The cause was almost always a wrong vendor address, but the product gave them no way to correct
+        it. I designed a guided flow that follows the order support experts use: correct the address, then
+        reissue the check. It shipped in two phases, first making returned checks visible, then adding the full
+        fix three months later. The first phase alone raised the share of checks that got fixed, and the guided
+        flow does better still.</p>
 
       <div class="stat-row">
         <div class="stat-tile">

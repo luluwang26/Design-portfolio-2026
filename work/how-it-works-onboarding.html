@@ -7,7 +7,7 @@
   <title>Product tour in self-serve onboarding — Lulu Wang</title>
   <meta name="description"
     content="Bringing product understanding into onboarding so more new customers reach value faster.">
-  <link rel="stylesheet" href="../assets/style.css?v=154">
+  <link rel="stylesheet" href="../assets/style.css?v=156">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -75,32 +75,12 @@
 
     <section class="glance-card">
       <span class="chip chip-accent">At a glance</span>
-      <dl class="glance-list">
-        <dt>Problem:</dt>
-        <dd>When this work began, onboarding was posting negative net adds month over month. Sentiment wise, new trial
-          users signed up believing the product could help, but many never saw enough value to keep going. Workflow
-          wise, the existing onboarding moved new customers straight from signup into setup tasks, before the product
-          had earned enough understanding or trust, which exacerbated the abandon rate.</dd>
-
-        <dt>Design process:</dt>
-        <dd>Research partnership and synthesis → 15-person cross-functional design workshop → concept and Figma
-          prototype → 8-person concept validation → design lock and a staged A/B launch.</dd>
-
-        <dt>Solution scope:</dt>
-        <dd>A skippable, full-screen "How it Works" walkthrough near the top of AP/AR onboarding, personalized by the
-          user's primary goal: paying bills, getting paid, or exploring.</dd>
-
-        <dt>Research:</dt>
-        <dd>~12 moderated customer interviews, dozens of recorded sales discovery calls, an 8-person moderated concept
-          test.</dd>
-
-        <dt>Hypothesis:</dt>
-        <dd>By adding a concise educational walkthrough in onboarding before set up tasks improves comprehension and
-          lifts downstream setup and activation.</dd>
-
-        <dt>Team:</dt>
-        <dd>1 product manager, 1 product designer, 2 researchers, 1 content designer, 2 engineers.</dd>
-      </dl>
+      <p class="glance-summary">New trial customers signed up believing the product could help, then landed straight in setup tasks before they
+        understood how it would fit their work. Many never got far enough to see its value. After customer
+        interviews, recorded sales calls and a 15-person workshop I led, I designed a short, skippable tour that
+        comes before setup and adapts to what each customer came to do: pay bills, get paid or explore. We tested
+        the concept with eight new customers, and it launched in December 2025. People who take the tour finish
+        setup far more often than people who skip it.</p>
 
       <div class="stat-row">
         <div class="stat-tile">
@@ -276,6 +256,24 @@
             aria-label="Concept C, Ask Payd: an assistant walks through each feature with a sample bill while it sets the account up."></video>
         </div>
         <button type="button" class="play-toggle" data-label="concept C video" aria-label="Play concept C video">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="hiw-caption"><strong>Concept D. One page: pick Pay bills or Get paid, see core features.</strong></p>
+      <div class="feature-video feature-video--panel feature-video--hiwc feature-video--hiwc-d">
+        <div class="feature-video-frame">
+          <video src="../assets/img/how it works/v2/concept-d.mp4" poster="../assets/img/how it works/v2/poster-concept-d.jpg" muted playsinline
+            preload="none"
+            aria-label="Concept D, one page: the new customer picks Pay bills or Get paid on the left and sees the core features for that choice on the right."></video>
+        </div>
+        <button type="button" class="play-toggle" data-label="concept D video" aria-label="Play concept D video">
           <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
           </svg>

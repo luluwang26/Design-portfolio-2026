@@ -5403,6 +5403,10 @@ body.lb-open {
   aspect-ratio: 1920 / 1244;
 }
 
+.feature-video--hiwc-d .feature-video-frame {
+  aspect-ratio: 1920 / 1220;
+}
+
 .cs-main--hiw2 .feature-video--hiwc {
   margin: 0 0 28px;
 }
@@ -5540,8 +5544,9 @@ body.lb-open {
   font-weight: 600;
 }
 
-.cs-main--biv .biv-glance-stats {
-  margin: 0;
+.cs-main--biv .stat-tile {
+  border-radius: 8px;
+  padding: 24px;
 }
 
 .cs-banner--biv {

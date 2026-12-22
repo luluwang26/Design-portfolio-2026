@@ -7,7 +7,7 @@
   <title>Inviting vendors in bulk, without the wait — Lulu Wang</title>
   <meta name="description"
     content="Modernizing a legacy workflow that AP teams use to bring hundreds of vendors onto ePayments.">
-  <link rel="stylesheet" href="../assets/style.css?v=154">
+  <link rel="stylesheet" href="../assets/style.css?v=156">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -74,25 +74,26 @@
 
     <section class="glance-card">
       <span class="chip chip-accent">At a glance</span>
-      <dl class="glance-list">
-        <dt>Summary:</dt>
-        <dd>Bulk invite lets an AP team invite every vendor they still pay by check to accept ePayments, all at once.
-          The legacy flow made customers wait for every page of their vendor list to load, gave them no way to see the
-          email, and always sent it from their personal address. I moved bulk invite into the modernized Network
-          experience, redesigned it for lists of up to 500 vendors, and checked the build myself before release.</dd>
+      <p class="glance-summary">AP teams use bulk invite to ask every vendor they still pay by check to switch to ePayments. The old screen made
+        them wait for the whole vendor list to load, never showed them the email, and gave them no say in who it
+        came from. I moved it into the modernized Network area and redesigned it as a three-step flow where they
+        can pick vendors right away, edit the email and preview it before sending. I also designed for what can
+        go wrong in a batch, such as a vendor with no email on file, and tested the build myself before release.</p>
 
-        <dt>Design process:</dt>
-        <dd>Audit of the legacy flow → Modernized Network overview and a three-step invite takeover → Edge cases mapped
-          with PM and engineering → Design QA on the test build, side by side with the design.</dd>
-
-        <dt>Team:</dt>
-        <dd>1 product manager, 1 product designer, 1 front-end engineer, 1 back-end engineer.</dd>
-      </dl>
-      <ul class="biv-list biv-glance-stats">
-        <li>500 Vendors in one paginated invite list, no page-by-page loading;</li>
-        <li>4 Edge cases designed beyond the happy path;</li>
-        <li>5 Build issues caught in my own design QA.</li>
-      </ul>
+      <div class="stat-row">
+        <div class="stat-tile">
+          <span class="stat-num">500</span>
+          <span class="stat-label">Vendors in one invite list, with no page-by-page loading</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Edge cases designed beyond the happy path</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Build issues caught in my own design QA</span>
+        </div>
+      </div>
     </section>
 
     <section class="cs-section">

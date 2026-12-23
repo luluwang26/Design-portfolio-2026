@@ -7,7 +7,7 @@
   <title>Rescuing returned checks — Lulu Wang</title>
   <meta name="description"
     content="An opinionated, self-service workflow that lets AP customers fix returned checks in the product instead of letting the payment quietly fail.">
-  <link rel="stylesheet" href="../assets/style.css?v=156">
+  <link rel="stylesheet" href="../assets/style.css?v=157">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <section class="cs-banner cs-banner--bleed cs-banner--plum cs-banner--cr cs-banner--cr2">
     <div class="feature-video feature-video--hero feature-video--cr feature-video--cr2">
       <div class="feature-video-frame">
-        <video src="../assets/img/Check remediation/hero-ai.mp4"
+        <video src="../assets/img/Check remediation/hero-ai.mp4?v=3"
           poster="../assets/img/Check remediation/poster-hero-ai.jpg" muted playsinline preload="none" data-autoplay
           aria-label="The new design: each returned check in Payments out has a Fix now button that opens a drawer showing the undeliverable address on file; the customer updates the address and the check is reissued, ending on a Check reissued summary."></video>
       </div>
@@ -117,7 +117,7 @@
       </ol>
       <div class="feature-video feature-video--panel feature-video--cr">
         <div class="feature-video-frame">
-          <video src="../assets/img/Check remediation/legacy.mp4"
+          <video src="../assets/img/Check remediation/legacy.mp4?v=3"
             poster="../assets/img/Check remediation/poster-legacy.jpg" muted playsinline preload="none"
             aria-label="The legacy experience: returned checks sit in Payments Out with only a Void action, and voiding offers credit or reissue as equal choices with no way to fix the vendor's address."></video>
         </div>
@@ -356,9 +356,15 @@
         video.addEventListener('click', toggle);
         video.addEventListener('play', sync);
         video.addEventListener('pause', sync);
+        // Hold the last frame for 2s so the ending can be read, then reset.
+        var resetTimer;
+        video.addEventListener('play', function () { clearTimeout(resetTimer); });
         video.addEventListener('ended', function () {
-          video.load();
           sync();
+          resetTimer = setTimeout(function () {
+            video.load();
+            sync();
+          }, 2000);
         });
         sync();
 

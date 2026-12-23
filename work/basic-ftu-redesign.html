@@ -7,7 +7,7 @@
   <title>Answering “Where is my money?” — Lulu Wang</title>
   <meta name="description"
     content="Clarifying payment status, offering best next steps, and introducing product value to new receivers after they sign up.">
-  <link rel="stylesheet" href="../assets/style.css?v=156">
+  <link rel="stylesheet" href="../assets/style.css?v=157">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -52,7 +52,7 @@
   <section class="cs-banner cs-banner--bleed cs-banner--coral cs-banner--ftu">
     <div class="feature-video feature-video--hero feature-video--ftu feature-video--ftu3">
       <div class="feature-video-frame">
-        <video src="../assets/img/ftu/v2/hero.mp4" poster="../assets/img/ftu/v2/poster-hero.jpg" muted playsinline
+        <video src="../assets/img/ftu/v2/hero.mp4?v=3" poster="../assets/img/ftu/v2/poster-hero.jpg" muted playsinline
           preload="none" data-autoplay
           aria-label="The new first-time experience: a receiver opens the payment email, signs up, adds a bank, and lands on a Get Started page that shows where their payment is."></video>
       </div>
@@ -108,7 +108,7 @@
 
       <div class="feature-video feature-video--panel feature-video--ftulegacy">
         <div class="feature-video-frame">
-          <video src="../assets/img/ftu/v2/legacy.mp4" poster="../assets/img/ftu/v2/poster-legacy.jpg" muted playsinline
+          <video src="../assets/img/ftu/v2/legacy.mp4?v=3" poster="../assets/img/ftu/v2/poster-legacy.jpg" muted playsinline
             preload="none"
             aria-label="The legacy vendor onboarding: a receiver opens the payment email, signs up and lands on a page that doesn't say where their payment is."></video>
         </div>
@@ -449,9 +449,15 @@
         video.addEventListener('click', toggle);
         video.addEventListener('play', sync);
         video.addEventListener('pause', sync);
+        // Hold the last frame for 2s so the ending can be read, then reset.
+        var resetTimer;
+        video.addEventListener('play', function () { clearTimeout(resetTimer); });
         video.addEventListener('ended', function () {
-          video.load();
           sync();
+          resetTimer = setTimeout(function () {
+            video.load();
+            sync();
+          }, 2000);
         });
         sync();
 

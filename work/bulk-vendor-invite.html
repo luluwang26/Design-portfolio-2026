@@ -7,7 +7,7 @@
   <title>Inviting vendors in bulk, without the wait — Lulu Wang</title>
   <meta name="description"
     content="Modernizing a legacy workflow that AP teams use to bring hundreds of vendors onto ePayments.">
-  <link rel="stylesheet" href="../assets/style.css?v=156">
+  <link rel="stylesheet" href="../assets/style.css?v=157">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <section class="cs-banner cs-banner--bleed cs-banner--biv">
       <div class="feature-video feature-video--hero feature-video--biv-hero">
         <div class="feature-video-frame">
-          <video src="../assets/img/Inviting vendors in bulk, without the wait/web/hero.mp4" poster="../assets/img/Inviting vendors in bulk, without the wait/web/poster-hero.jpg" muted playsinline
+          <video src="../assets/img/Inviting vendors in bulk, without the wait/web/hero.mp4?v=3" poster="../assets/img/Inviting vendors in bulk, without the wait/web/poster-hero.jpg" muted playsinline
             preload="none" data-autoplay
             aria-label="The redesigned bulk invite flow, from the Network overview through picking vendors, customizing the email and sending."></video>
         </div>
@@ -324,9 +324,15 @@
         video.addEventListener('click', toggle);
         video.addEventListener('play', sync);
         video.addEventListener('pause', sync);
+        // Hold the last frame for 2s so the ending can be read, then reset.
+        var resetTimer;
+        video.addEventListener('play', function () { clearTimeout(resetTimer); });
         video.addEventListener('ended', function () {
-          video.load();
           sync();
+          resetTimer = setTimeout(function () {
+            video.load();
+            sync();
+          }, 2000);
         });
         sync();
 

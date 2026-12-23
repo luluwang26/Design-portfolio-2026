@@ -7,7 +7,7 @@
   <title>In-Product Sales Connect — Lulu Wang</title>
   <meta name="description"
     content="Building a path from self-onboarding to human help when the quarter could not wait.">
-  <link rel="stylesheet" href="../assets/style.css?v=156">
+  <link rel="stylesheet" href="../assets/style.css?v=157">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -50,9 +50,9 @@
   <section class="cs-banner cs-banner--bleed cs-banner--blush cs-banner--video-hero">
     <div class="feature-video feature-video--hero feature-video--sc feature-video--sc2">
       <div class="feature-video-frame">
-        <video src="../assets/img/sales connect/sales-booking.mp4?v=2" poster="../assets/img/sales connect/poster-booking.jpg?v=2"
+        <video src="../assets/img/sales connect/hero-final.mp4?v=3" poster="../assets/img/sales connect/poster-hero-final.jpg"
           muted playsinline preload="none" data-autoplay
-          aria-label="Signing up, then being matched with a dedicated onboarding expert and booking a call from the Get Started page."></video>
+          aria-label="Signing up, being matched with a dedicated onboarding expert, booking calls from the Get Started page, then seeing next steps once the call is completed."></video>
       </div>
       <button type="button" class="play-toggle" data-label="feature video" aria-label="Play feature video">
         <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
@@ -113,7 +113,7 @@
       <p>Below is the legacy onboarding experience.</p>
       <div class="feature-video feature-video--panel feature-video--sclegacy">
         <div class="feature-video-frame">
-          <video src="../assets/img/sales connect/legacy.mp4"
+          <video src="../assets/img/sales connect/legacy.mp4?v=3"
             poster="../assets/img/sales connect/poster-legacy.jpg" muted playsinline preload="none"
             aria-label="The legacy AP onboarding: a new customer signs up and moves straight into setup steps, with no way to reach a person."></video>
         </div>
@@ -429,9 +429,15 @@
         video.addEventListener('click', toggle);
         video.addEventListener('play', sync);
         video.addEventListener('pause', sync);
+        // Hold the last frame for 2s so the ending can be read, then reset.
+        var resetTimer;
+        video.addEventListener('play', function () { clearTimeout(resetTimer); });
         video.addEventListener('ended', function () {
-          video.load();
           sync();
+          resetTimer = setTimeout(function () {
+            video.load();
+            sync();
+          }, 2000);
         });
         sync();
 

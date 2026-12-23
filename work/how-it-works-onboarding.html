@@ -7,7 +7,7 @@
   <title>Product tour in self-serve onboarding — Lulu Wang</title>
   <meta name="description"
     content="Bringing product understanding into onboarding so more new customers reach value faster.">
-  <link rel="stylesheet" href="../assets/style.css?v=156">
+  <link rel="stylesheet" href="../assets/style.css?v=157">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -52,7 +52,7 @@
   <section class="cs-banner cs-banner--bleed cs-banner--hiw2">
     <div class="feature-video feature-video--hero feature-video--hiwc feature-video--hiwc-d">
       <div class="feature-video-frame">
-        <video src="../assets/img/how it works/v2/hero.mp4" poster="../assets/img/how it works/v2/poster-hero.jpg" muted playsinline
+        <video src="../assets/img/how it works/v2/hero.mp4?v=3" poster="../assets/img/how it works/v2/poster-hero.jpg" muted playsinline
           preload="none" data-autoplay
           aria-label="The &quot;How it works&quot; product tour: the new customer picks Pay bills or Get paid on the left, and the steps behind that choice play out on the right."></video>
       </div>
@@ -215,7 +215,7 @@
         products.</p>
       <div class="feature-video feature-video--panel feature-video--hiwc ">
         <div class="feature-video-frame">
-          <video src="../assets/img/how it works/v2/concept-a.mp4" poster="../assets/img/how it works/v2/poster-concept-a.jpg" muted playsinline
+          <video src="../assets/img/how it works/v2/concept-a.mp4?v=3" poster="../assets/img/how it works/v2/poster-concept-a.jpg" muted playsinline
             preload="none"
             aria-label="Concept A, split-screen tour: each step explains one part of the product on the left while a sample workspace shows it on the right."></video>
         </div>
@@ -233,7 +233,7 @@
       <p class="hiw-caption"><strong>Concept B. Learn by doing: pay one sample bill end to end.</strong></p>
       <div class="feature-video feature-video--panel feature-video--hiwc ">
         <div class="feature-video-frame">
-          <video src="../assets/img/how it works/v2/concept-b.mp4" poster="../assets/img/how it works/v2/poster-concept-b.jpg" muted playsinline
+          <video src="../assets/img/how it works/v2/concept-b.mp4?v=3" poster="../assets/img/how it works/v2/poster-concept-b.jpg" muted playsinline
             preload="none"
             aria-label="Concept B, learn by doing: the new customer pays one sample bill from start to finish."></video>
         </div>
@@ -251,7 +251,7 @@
       <p class="hiw-caption"><strong>Concept C. Ask Payd: an agent that sets you up while it explains.</strong></p>
       <div class="feature-video feature-video--panel feature-video--hiwc feature-video--hiwc-tall">
         <div class="feature-video-frame">
-          <video src="../assets/img/how it works/v2/concept-c.mp4" poster="../assets/img/how it works/v2/poster-concept-c.jpg" muted playsinline
+          <video src="../assets/img/how it works/v2/concept-c.mp4?v=3" poster="../assets/img/how it works/v2/poster-concept-c.jpg" muted playsinline
             preload="none"
             aria-label="Concept C, Ask Payd: an assistant walks through each feature with a sample bill while it sets the account up."></video>
         </div>
@@ -269,7 +269,7 @@
       <p class="hiw-caption"><strong>Concept D. One page: pick Pay bills or Get paid, see core features.</strong></p>
       <div class="feature-video feature-video--panel feature-video--hiwc feature-video--hiwc-d">
         <div class="feature-video-frame">
-          <video src="../assets/img/how it works/v2/concept-d.mp4" poster="../assets/img/how it works/v2/poster-concept-d.jpg" muted playsinline
+          <video src="../assets/img/how it works/v2/concept-d.mp4?v=3" poster="../assets/img/how it works/v2/poster-concept-d.jpg" muted playsinline
             preload="none"
             aria-label="Concept D, one page: the new customer picks Pay bills or Get paid on the left and sees the core features for that choice on the right."></video>
         </div>
@@ -287,7 +287,7 @@
 
     <section class="cs-section">
       <h2><span class="sec-num">05</span>User tests</h2>
-      <p>The team decided on concept A mainly due to simplicity for a starting point to learn. We test it with 8 new
+      <p>The team decided on concept D due to its simplicity. We test it with 8 new
         customers. The strongest signal was that <strong>customers generally understood the intent of the
         experience</strong>. Several read it as a tutorial or product overview and said it looked simple, useful, and
         approachable, something they could imagine using as a refresher during their first few weeks with the
@@ -416,9 +416,15 @@
         video.addEventListener('click', toggle);
         video.addEventListener('play', sync);
         video.addEventListener('pause', sync);
+        // Hold the last frame for 2s so the ending can be read, then reset.
+        var resetTimer;
+        video.addEventListener('play', function () { clearTimeout(resetTimer); });
         video.addEventListener('ended', function () {
-          video.load();
           sync();
+          resetTimer = setTimeout(function () {
+            video.load();
+            sync();
+          }, 2000);
         });
         sync();
 

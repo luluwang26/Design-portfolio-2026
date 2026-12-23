@@ -5032,7 +5032,7 @@ body.lb-open {
 }
 
 /* ---------- Sales Connect hero, new recording (2026-12-03) ----------
-   "sales booking-final" is a full-frame capture (2094x1308 source, 1920x1200
+   "final.mov" (2026-12-22) is a full-frame capture (2814x1790 source, 1920x1220
    export) with no side margins, so the old clip-path and off-video play
    control no longer apply. Held to the reading column like the other heroes. */
 .feature-video--hero.feature-video--sc2 {
@@ -5041,7 +5041,7 @@ body.lb-open {
 }
 
 .feature-video--sc2 .feature-video-frame {
-  aspect-ratio: 1920 / 1200;
+  aspect-ratio: 1920 / 1220;
   background: #fff;
   border: 1px solid #E5E5E5;
   border-radius: 8px;

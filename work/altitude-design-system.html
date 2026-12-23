@@ -7,7 +7,7 @@
   <title>Marketing website &amp; design system — Lulu Wang</title>
   <meta name="description"
     content="The central place for documenting design decisions: visual style and code. Proposing and building ANDS, Altitude Networks' first design system.">
-  <link rel="stylesheet" href="../assets/style.css?v=156">
+  <link rel="stylesheet" href="../assets/style.css?v=157">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@
         site and I don’t have a copy of the process. Here are the snapshots of the implemented site.</p>
       <div class="feature-video feature-video--panel feature-video--ands">
         <div class="feature-video-frame">
-          <video src="../assets/img/Altitude networks/web/homepage.mp4" poster="../assets/img/Altitude networks/web/poster-homepage.jpg" muted playsinline
+          <video src="../assets/img/Altitude networks/web/homepage.mp4?v=3" poster="../assets/img/Altitude networks/web/poster-homepage.jpg" muted playsinline
             preload="none"
             aria-label="The Altitude Networks marketing homepage, scrolling through its animated hero and product sections."></video>
         </div>
@@ -102,7 +102,7 @@
       </div>
       <div class="feature-video feature-video--panel feature-video--ands">
         <div class="feature-video-frame">
-          <video src="../assets/img/Altitude networks/web/offboarding.mp4" poster="../assets/img/Altitude networks/web/poster-offboarding.jpg" muted playsinline
+          <video src="../assets/img/Altitude networks/web/offboarding.mp4?v=3" poster="../assets/img/Altitude networks/web/poster-offboarding.jpg" muted playsinline
             preload="none"
             aria-label="The offboarding page of the Altitude Networks marketing site."></video>
         </div>
@@ -118,7 +118,7 @@
       </div>
       <div class="feature-video feature-video--panel feature-video--ands">
         <div class="feature-video-frame">
-          <video src="../assets/img/Altitude networks/web/dashboard.mp4" poster="../assets/img/Altitude networks/web/poster-dashboard.jpg" muted playsinline
+          <video src="../assets/img/Altitude networks/web/dashboard.mp4?v=3" poster="../assets/img/Altitude networks/web/poster-dashboard.jpg" muted playsinline
             preload="none"
             aria-label="The dashboard page of the Altitude Networks marketing site."></video>
         </div>
@@ -260,9 +260,15 @@
         video.addEventListener('click', toggle);
         video.addEventListener('play', sync);
         video.addEventListener('pause', sync);
+        // Hold the last frame for 2s so the ending can be read, then reset.
+        var resetTimer;
+        video.addEventListener('play', function () { clearTimeout(resetTimer); });
         video.addEventListener('ended', function () {
-          video.load();
           sync();
+          resetTimer = setTimeout(function () {
+            video.load();
+            sync();
+          }, 2000);
         });
         sync();
 

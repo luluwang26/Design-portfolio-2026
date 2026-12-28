@@ -907,6 +907,106 @@ body.fact-open {
     .about-note { margin: 4px 4px 0; font-size: 14px; line-height: 1.5; color: #5c5a66; }
     @media (max-width: 980px) { .about-title { margin: -22px 52px 8px 4px; min-height: 40px; } }
     @media (max-width: 620px) { .about-title { margin-top: -6px; } .about-dialog { padding: 24px 16px 28px; } .about-card { padding: 20px; } }
+
+    /* ---------- Workstream options (prototype) ---------- */
+    .opt[hidden] { display: none; }
+    .opt h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.025em; color: var(--ink-s); }
+    .opt p { margin: 4px 0 0; font-size: 16px; line-height: 24px; color: var(--ink-2); }
+    .opt a { color: var(--ink); text-decoration: none; }
+    .opt a:focus-visible { outline: 2px solid var(--ink-s); outline-offset: 4px; }
+    .ws-pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: var(--tint); }
+    .ws-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+    .ws-domi { background: linear-gradient(#FCCC7E, #FCB448); display: grid; place-content: center; justify-items: center; gap: 4px; }
+    .ws-domi img { width: 44px; height: 44px; object-fit: contain; }
+    .ws-domi b { font: 400 22px/1 Newsreader, serif; color: #242424; }
+    .ws-t { display: block; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+    .ws-n { display: block; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+
+    .opt h2 { color: var(--ink); }
+    .opt ol { list-style: none; margin: 0; padding: 0; }
+    .j-card { display: block; padding: 10px 10px 14px; background: #fff; border-radius: 10px; box-shadow: var(--shadow-lg); transition: transform .25s ease; }
+    .j-card .ws-t { margin: 12px 4px 2px; }
+    .step .lab { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+    .ico { flex: none; width: 20px; height: 20px; fill: currentColor; }
+    .j-card .ws-n { margin: 0 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 4px 0; }
+    .chip { padding: 3px 9px; border-radius: 999px; background: #F2F0EB; color: #4a4a4a; font-size: 13px; line-height: 18px; white-space: nowrap; }
+    .chip b { font-weight: 600; color: #171717; }
+    .j-card:hover { transform: translateY(-4px); }
+    .lab { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.015em; color: var(--ink-s); }
+
+    /* 2. One payment */
+    .route { position: relative; width: 994px; height: var(--h); margin: 40px 0 0 calc((100% - 994px) / 2); }
+    .route > .line { position: absolute; inset: 0; }
+    /* each stage: a tinted box around its projects, with the name running up the left side */
+    .route { isolation: isolate; }
+    .route .at { position: absolute; z-index: -1; left: -72px; right: -40px; padding: 40px 0 40px 22px; box-sizing: border-box; border-radius: 16px; }
+    .at .ws-head { position: sticky; top: calc(50vh - 110px); }
+    .at h2 { width: 24px; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: 18px; line-height: 24px; letter-spacing: -.01em; color: var(--ink-2); }
+    .route .step { position: absolute; left: 0; width: 100%; height: 0; }
+    .route .j-card { position: absolute; top: -160px; width: 394px; }
+    .route .r .j-card { left: 600px; }
+    .route .l .j-card { left: 0; }
+    .route .lab { position: absolute; top: -12px; }
+    .route .r .lab { right: 558px; }
+    .route .l .lab { left: 564px; }
+    .route .far .lab { right: 630px; }
+    .route .mini { position: absolute; left: 0; width: 100%; height: 0; }
+    .route .mini .lab { right: 558px; font-size: 15px; }
+    .route .cap { position: absolute; left: 564px; display: flex; align-items: center; gap: 14px; height: 72px; margin: -36px 0 0; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--ink); }
+    .shop { flex: none; width: 80px; height: 72px; }
+    .coin, .halo { position: absolute; left: 0; top: 0; pointer-events: none; }
+    .coin { z-index: 2; width: 78px; height: 58px; margin: -31px 0 0 -39px; }
+    .bills { display: block; width: 100%; height: 100%; filter: drop-shadow(0 5px 5px rgba(20, 70, 40, .3)); }
+    .halo { width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--glow, 224 133 111) / .6), rgb(var(--glow, 224 133 111) / .27) 45%, rgb(var(--glow, 224 133 111) / 0)); }
+    .tick-ok { position: absolute; right: -7px; top: -9px; width: 24px; height: 24px; padding: 5px; box-sizing: border-box; border-radius: 50%; background: #7A5796; color: #fff; box-shadow: 0 0 0 2.5px #fff; opacity: 0; transform: scale(.4); transition: opacity .2s ease, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+    .coin.paid .tick-ok { opacity: 1; transform: none; }
+    /* dots and connectors take the line's own color: pale until the money arrives, like the line */
+    .mk, .cn, .step, .mini { --now: color-mix(in srgb, var(--c) 45%, #fbfaf8); }
+    .mk.reached, .cn.reached, .step.reached, .mini.reached { --now: var(--c); }
+    .mk { fill: var(--now); stroke: #fff; transition: fill .25s ease; }
+    .cn { stroke: var(--now); transition: stroke .25s ease; }
+    @media (prefers-reduced-motion: reduce) { .tick-ok, .mk, .cn { transition: none; } }
+
+
+    @media (max-width: 1179px) {
+      .route { position: relative; width: auto; height: auto; margin: 24px 0 0; padding-left: 80px; display: block; }
+      .route > .line { display: none; }
+      .route::before, .route::after { content: ""; position: absolute; left: 46px; top: 26px; height: var(--len, 90%); width: 10px; border-radius: 5px; background: linear-gradient(var(--rain, #E0856F, #E3A567, #E0C46E, #7FB08B, #6FAFB0, #739BC9, #8489C6, #A685BF)); }
+      .route::before { opacity: .3; }
+      .route::after { clip-path: inset(0 0 calc(100% - var(--y, 0px)) 0 round 5px); }
+      .route .step::before, .route .mini::before { z-index: 1; }
+      .coin { width: 46px; height: 35px; margin: -19px 0 0 -23px; }
+      .halo { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
+      .tick-ok { width: 20px; height: 20px; padding: 4px; }
+      .route .step, .route .mini, .route .cap, .route .lab, .route .j-card { position: static; width: auto; height: auto; margin: 0; }
+      .route .cap { height: 52px; }
+      .shop { width: 58px; height: 52px; }
+      .route section { position: relative; margin: 20px 0 0 -80px; padding: 0 0 20px 80px; }
+      .route section + section { margin-top: 28px; }
+      .route .at { top: 0 !important; bottom: 0; left: -10px; right: -10px; height: auto !important; padding: 24px 0 20px 10px; }
+      .at h2 { width: 18px; font-size: 15px; line-height: 18px; }
+      .route .lab { position: static; text-align: left; font-size: 16px; }
+      .route .step, .route .mini { position: relative; top: auto !important; padding-top: 24px; }
+      .route .step .j-card { margin-top: 10px; }
+      .route .step::before, .route .mini::before { content: ""; position: absolute; left: -42px; top: 23px; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; background: var(--now); border: 4px solid #fff; }
+      .route .mini::before { transform: scale(.65); }
+    }
+    .board { border-radius: 16px; }
+    .chip { font-weight: 500; }
+    .route .ws-pic { display: grid; place-items: center; }
+    .route .ws-pic img { width: 75%; height: auto; border-radius: 4px; }
+    /* three rows of chips: grow upwards, so the box keeps its padding below */
+    @media (min-width: 1180px) { .route .j-card[href*="bank-add"] { margin-top: -30px; } }
+    .earlier { padding-top: 72px; }
+    .earlier h2 { margin: 0 0 24px; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; }
+    .e-box { padding: 40px; border-radius: 16px; background: #F0EFEB; }
+    .e-box .e-card { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; width: auto; }
+    .e-box .ws-pic { background: #E7F1FE; display: grid; place-items: center; aspect-ratio: 16 / 9; }
+    .e-box .ws-pic img { width: calc(100% - 40px); height: calc(100% - 40px); object-fit: contain; object-position: center; }
+    @media (min-width: 1180px) { .earlier { margin: 0 -40px 0 -72px; } }
+    @media (max-width: 760px) { .earlier { padding-top: 56px; } .e-box { padding: 20px 16px; } .e-box .e-card { grid-template-columns: 1fr; gap: 4px; } }
+    @media (min-width: 1180px) { .playground { margin: 0 -40px 0 -72px; } }
   </style>
 </head>
 
@@ -946,156 +1046,35 @@ body.fact-open {
     </div>
   </section>
 
-  <section class="work wrap after" aria-labelledby="work-h">
-    <h2 id="work-h" class="sr-only">Selected work</h2>
-    <div class="work-grid">
-          <article class="post-card" id="how-it-works-onboarding">
-            <a class="post-card-link" href="work/how-it-works-onboarding.html">
-              <div class="post-media">
-                <img src="assets/img/how it works/v2/hero-sm.jpg?v=2" alt="The &quot;How it works&quot; product tour: a new customer picks Get paid, and the steps for creating, delivering and tracking invoices appear beside it" />
-              </div>
-              <div class="post-content">
-                <p class="post-tag">Subscriber Onboarding · Growth</p>
-                <div class="post-headrow">
-                  <h3 class="post-title">Product tour in self-serve onboarding</h3>
-                  <span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg></span>
-                </div>
-                <div class="post-badges">
-                  <span class="badge">5–7× setup completion</span>
-                  <span class="badge">83% finish the tour</span>
-                </div>
-              </div>
-            </a>
-          </article>
-          <article class="post-card" id="basic-ftu-redesign">
-            <a class="post-card-link" href="work/basic-ftu-redesign.html">
-              <div class="post-media">
-                <img
-                  src="assets/img/ftu/hero-small.png"
-                  alt="Receiver First-Time-Use redesign, onboarding experience"
-                />
-              </div>
-              <div class="post-content">
-                <p class="post-tag">
-                  Receiver Onboarding · Network Growth · A/B test
-                </p>
-                <div class="post-headrow">
-                  <h3 class="post-title">Answering “Where is my money?”</h3>
-                  <span class="post-arrow" aria-hidden="true"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" /></svg
-                  ></span>
-                </div>
-                <div class="post-badges">
-                  <span class="badge">+30% invoices created</span>
-                  <span class="badge">+22% initial TPV</span>
-                </div>
-              </div>
-            </a>
-          </article>
-          <article class="post-card" id="bulk-vendor-invite">
-            <a class="post-card-link" href="work/bulk-vendor-invite.html">
-              <div class="post-media">
-                <img src="assets/img/Inviting vendors in bulk, without the wait/hero-sm.png" alt="The redesigned bulk invite flow for bringing vendors onto ePayments" />
-              </div>
-              <div class="post-content">
-                <p class="post-tag">Network Growth · Modernization · Design QA</p>
-                <div class="post-headrow">
-                  <h3 class="post-title">Inviting vendors in bulk, without the wait</h3>
-                  <span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg></span>
-                </div>
-                <div class="post-badges">
-                  <span class="badge">500 vendors per invite</span>
-                  <span class="badge">5 build issues caught in QA</span>
-                </div>
-              </div>
-            </a>
-          </article>
-          <article class="post-card" id="in-product-sales-connect">
-            <a class="post-card-link" href="work/in-product-sales-connect.html">
-              <div class="post-media">
-                <img src="assets/img/sales connect/hero-sm.png" alt="In-Product Sales Connect — the &quot;matching in progress&quot; onboarding experience" />
-              </div>
-              <div class="post-content">
-                <p class="post-tag">Subscriber Onboarding · Growth · 0 → 1</p>
-                <div class="post-headrow">
-                  <h3 class="post-title">In-Product Sales Connect</h3>
-                  <span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg></span>
-                </div>
-                <div class="post-badges">
-                  <span class="badge">~5.5% booking rate</span>
-                  <span class="badge">~25% trial conversion</span>
-                </div>
-              </div>
-            </a>
-          </article>
-          <article class="post-card" id="check-remediation">
-            <a class="post-card-link" href="work/check-remediation.html">
-              <div class="post-media">
-                <img src="assets/img/Check remediation/hero-sm.png?v=2"
-                  alt="Payments out in the new design: one check already fixed and pending reissue, the others voiding in one to four days with a Fix now button" />
-              </div>
-              <div class="post-content">
-                <p class="post-tag">Payments · Remediation · Shipped to GA</p>
-                <div class="post-headrow">
-                  <h3 class="post-title">Rescuing returned checks</h3>
-                  <span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg></span>
-                </div>
-                <div class="post-badges">
-                  <span class="badge">+20% remediation rate</span>
-                  <span class="badge">2x checks fixed</span>
-                </div>
-              </div>
-            </a>
-          </article>
-          <article class="post-card" id="altitude-design-system">
-            <a class="post-card-link" href="work/altitude-design-system.html">
-              <div class="post-media">
-                <img src="assets/img/Altitude networks/hero-sm.png" alt="The Altitude Networks marketing homepage beside the ANDS basic component sheet" />
-              </div>
-              <div class="post-content">
-                <p class="post-tag">Design System · Branding</p>
-                <div class="post-headrow">
-                  <h3 class="post-title">Marketing website &amp; design system</h3>
-                  <span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg></span>
-                </div>
-                <div class="post-badges">
-                  <span class="badge">Tokens shipped to code</span>
-                  <span class="badge">8+ months in active use</span>
-                </div>
-              </div>
-            </a>
-          </article>
+  <div class="wrap after opts">
+    <div class="opt" id="opt-pay">
+      <div class="route" style="--h:2795px" data-end="2555" data-rain="#E0856F #E3A567 #E0C46E #7FB08B #6FAFB0 #739BC9 #8489C6 #A685BF">
+        <span class="halo" aria-hidden="true"></span>
+        <svg class="line" viewBox="0 0 994 2795" width="994" height="2795" fill="none" aria-hidden="true">
+          <clipPath id="done"><rect id="done-r" x="0" y="0" width="994" height="24"/></clipPath>
+          <linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="2555"><stop offset="0.0000" stop-color="#E0856F"/><stop offset="0.1429" stop-color="#E3A567"/><stop offset="0.2857" stop-color="#E0C46E"/><stop offset="0.4286" stop-color="#7FB08B"/><stop offset="0.5714" stop-color="#6FAFB0"/><stop offset="0.7143" stop-color="#739BC9"/><stop offset="0.8571" stop-color="#8489C6"/><stop offset="1.0000" stop-color="#A685BF"/></linearGradient>
+          <g stroke="url(#gl)" stroke-linecap="round"><path d="M500.5 24.0 L506.4 66.2 L511.5 108.4 L515.6 150.6 L518.1 192.7 L519.0 234.9 L518.2 277.1 L515.7 319.3 L511.7 361.5 L506.6 403.6 L500.7 445.8 L494.5 488.0 L488.6 530.2 L483.3 572.4 L479.0 614.6 L476.2 656.8 L475.0 698.9 L475.6 741.1 L477.8 783.3 L481.5 825.5 L486.5 867.7 L492.3 909.9 L498.4 952.0 L504.4 994.2 L509.9 1036.4 L514.3 1078.6 L517.4 1120.8 L518.9 1163.0 L518.6 1205.1 L516.7 1247.3 L513.2 1289.5 L508.4 1331.7 L502.8 1373.9 L496.7 1416.0 L490.6 1458.2 L485.0 1500.4 L480.3 1542.6 L477.0 1584.8 L475.2 1627.0 L475.2 1669.2 L476.9 1711.3 L480.1 1753.5 L484.7 1795.7 L490.2 1837.9 L496.3 1880.1 L502.4 1922.2 L508.1 1964.4 L513.0 2006.6 L516.5 2048.8 L518.6 2091.0 L518.9 2133.2 L517.5 2175.3 L514.6 2217.5 L510.2 2259.7 L504.8 2301.9 L498.8 2344.1 L492.6 2386.3 L486.8 2428.4 L481.8 2470.6 L478.0 2512.8 L475.7 2555.0" stroke-width="14" opacity=".3"/>
+            <path d="M500.5 24.0 L506.4 66.2 L511.5 108.4 L515.6 150.6 L518.1 192.7 L519.0 234.9 L518.2 277.1 L515.7 319.3 L511.7 361.5 L506.6 403.6 L500.7 445.8 L494.5 488.0 L488.6 530.2 L483.3 572.4 L479.0 614.6 L476.2 656.8 L475.0 698.9 L475.6 741.1 L477.8 783.3 L481.5 825.5 L486.5 867.7 L492.3 909.9 L498.4 952.0 L504.4 994.2 L509.9 1036.4 L514.3 1078.6 L517.4 1120.8 L518.9 1163.0 L518.6 1205.1 L516.7 1247.3 L513.2 1289.5 L508.4 1331.7 L502.8 1373.9 L496.7 1416.0 L490.6 1458.2 L485.0 1500.4 L480.3 1542.6 L477.0 1584.8 L475.2 1627.0 L475.2 1669.2 L476.9 1711.3 L480.1 1753.5 L484.7 1795.7 L490.2 1837.9 L496.3 1880.1 L502.4 1922.2 L508.1 1964.4 L513.0 2006.6 L516.5 2048.8 L518.6 2091.0 L518.9 2133.2 L517.5 2175.3 L514.6 2217.5 L510.2 2259.7 L504.8 2301.9 L498.8 2344.1 L492.6 2386.3 L486.8 2428.4 L481.8 2470.6 L478.0 2512.8 L475.7 2555.0" stroke-width="14" clip-path="url(#done)"/></g>
+          <path class="cn" data-for="300" style="--c:#E29D69" d="M517.0 300 H600" stroke-width="2.5"/><circle class="mk" data-for="300" style="--c:#E29D69" cx="517.0" cy="300" r="11" stroke-width="4"/><path class="cn" data-for="535" style="--c:#E2B26A" d="M487.9 535 H394" stroke-width="2.5"/><circle class="mk" data-for="535" style="--c:#E2B26A" cx="487.9" cy="535" r="11" stroke-width="4"/><path class="cn" data-for="770" style="--c:#DAC370" d="M476.9 770 H600" stroke-width="2.5"/><circle class="mk" data-for="770" style="--c:#DAC370" cx="476.9" cy="770" r="11" stroke-width="4"/><path class="cn" data-for="1240" style="--c:#79B098" d="M517.2 1240 H600" stroke-width="2.5"/><circle class="mk" data-for="1240" style="--c:#79B098" cx="517.2" cy="1240" r="11" stroke-width="4"/><path class="cn" data-for="1475" style="--c:#6FAFB0" d="M488.3 1475 H394" stroke-width="2.5"/><circle class="mk" data-for="1475" style="--c:#6FAFB0" cx="488.3" cy="1475" r="11" stroke-width="4"/><path class="cn" data-for="1850" style="--c:#749AC9" d="M491.9 1850 H600" stroke-width="2.5"/><circle class="mk" data-for="1850" style="--c:#749AC9" cx="491.9" cy="1850" r="11" stroke-width="4"/><path d="M500.9 1912 C380.9 1918 363.7 1782 470.7 1788" class="cn" data-for="1850" style="--c:#749AC9" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M460.7 1779 L471.7 1788 L458.7 1794" class="cn" data-for="1850" style="--c:#749AC9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="477.4" cy="1720" r="8" class="mk" data-for="1720" style="--c:#72A1C1" stroke-width="3"/><path class="cn" data-for="2320" style="--c:#9088C4" d="M502.3 2320 H600" stroke-width="2.5"/><circle class="mk" data-for="2320" style="--c:#9088C4" cx="502.3" cy="2320" r="11" stroke-width="4"/><path class="cn" data-for="2555" style="--c:#A685BF" d="M475.7 2555 H394" stroke-width="2.5"/><circle class="mk" data-for="2555" style="--c:#A685BF" cx="475.7" cy="2555" r="11" stroke-width="4"/>
+          <circle cx="500.5" cy="24" r="12" fill="#fff" stroke="#171717" stroke-width="4"/>
+        </svg>
+        <p class="cap" style="top:24px"><svg class="shop" viewBox="0 0 80 72" aria-hidden="true"><path d="M4 68H76" stroke="#171717" stroke-width="2.5" stroke-linecap="round"/><path d="M11 26H69V67H11Z" fill="#F6E7CE"/><path d="M18 5H62V18H18Z" fill="#35564E"/><path d="M26 11.5H54" stroke="#F6E7CE" stroke-width="3" stroke-linecap="round"/><path d="M17 41H40V58H17Z" fill="#B9D9DC"/><path d="M21 54 32 43M28 55 36 47" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M15 58H42V61.5H15Z" fill="#C99A6B"/><path d="M47 41H62V67H47Z" fill="#35564E"/><path d="M50 44H59V54H50Z" fill="#B9D9DC"/><circle cx="58.5" cy="58.5" r="1.4" fill="#E0C46E"/><path d="M12 16H68L74 30H6Z" fill="#FFF9EF"/><path d="M12 16H23.2L19.6 30H6ZM34.4 16H45.6L46.8 30H33.2ZM56.8 16H68L74 30H60.4Z" fill="#E0856F"/><path d="M6 30H19.6A6.8 6.8 0 0 1 6 30ZM33.2 30H46.8A6.8 6.8 0 0 1 33.2 30ZM60.4 30H74A6.8 6.8 0 0 1 60.4 30Z" fill="#CF735D"/><path d="M19.6 30H33.2A6.8 6.8 0 0 1 19.6 30ZM46.8 30H60.4A6.8 6.8 0 0 1 46.8 30Z" fill="#EFE3D0"/></svg>A business signs up</p>
+        <section style="--tint:#FEF6DC;--deep:#FBE3A0;--ink-s:#865740;--mid:#F5C02F" aria-labelledby="p-onboarding"><div class="at" style="top:100px;height:910px;background:#F7EFE3"><div class="ws-head"><h2 id="p-onboarding">Onboarding</h2></div></div><ol><li class="step r" data-y="300" style="top:300px;--ink-s:#835B3D;--c:#E29D69"><span class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="#fff" d="M16.8 7.2 13.9 13.9 7.2 16.8 10.1 10.1Z"/></svg>Learn how it works</span><a class="j-card" href="work/how-it-works-onboarding.html" style=""><span class="ws-pic" style="background:#FEEFDA"><img src="assets/img/how it works/v2/hero-sm.jpg?v=2" alt=""></span><span class="ws-t">Product tour in self-serve onboarding</span><span class="chips"><span class="chip"><b>5–7×</b> setup completion</span> <span class="chip"><b>83%</b> finish the tour</span> <span class="chip"><b>1.4×</b> sales calls booked</span></span></a></li><li class="step l" data-y="535" style="top:535px;--ink-s:#775E38;--c:#E2B26A"><span class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg>Book a call</span><a class="j-card" href="work/in-product-sales-connect.html" style=""><span class="ws-pic" style="background:#F6ECF5"><img src="assets/img/sales connect/hero-sm.png" alt=""></span><span class="ws-t">In-Product Sales Connect</span><span class="chips"><span class="chip"><b>~5.5%</b> booking rate</span> <span class="chip"><b>~25%</b> trial conversion</span> <span class="chip"><b>~50%</b> of calls attended</span></span></a></li><li class="step r" data-y="770" style="top:770px;--ink-s:#6F6439;--c:#DAC370"><span class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7.5V10H22V7.5ZM4 11.5H7V18H4ZM10.5 11.5H13.5V18H10.5ZM17 11.5H20V18H17ZM2 19.5H22V22H2Z"/></svg>Add a bank</span><a class="j-card" href="work/prompt-bank-add-first.html" style=""><span class="ws-pic" style="background:#F6F6F3"><img src="assets/img/journey/bank-sm.jpg" alt=""></span><span class="ws-t">Add a bank first</span><span class="chips"><span class="chip"><b>5+%</b> banks added</span> <span class="chip"><b>10+%</b> organizations converted</span> <span class="chip"><b>10+%</b> ideal customers activated</span> <span class="chip">Rolled back after retention dip</span></span></a></li></ol></section>
+        <section style="--tint:#F3EFFD;--deep:#D5C8F7;--ink-s:#4C6953;--mid:#8A68E0" aria-labelledby="p-network"><div class="at" style="top:1040px;height:1050px;background:#E6EEEE"><div class="ws-head"><h2 id="p-network">Network growth</h2></div></div><ol><li class="step r" data-y="1240" style="top:1240px;--ink-s:#48695B;--c:#79B098"><span class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5V11C4 16 7.4 20.4 12 22 16.6 20.4 20 16 20 11V5Z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.3 12 2.6 2.6 4.8-5"/></svg>Find a supplier</span><a class="j-card" href="work/trust-in-search.html" style=""><span class="ws-pic" style="background:#EEEBE7"><img src="assets/img/journey/trust-sm.jpg" alt=""></span><span class="ws-t">Trust in “Who am I paying?”</span><span class="chips"><span class="chip"><b>3+</b> experiments</span> <span class="chip"><b>50%+</b> search success lift (target)</span></span></a></li><li class="step l" data-y="1475" style="top:1475px;--ink-s:#446B6C;--c:#6FAFB0"><span class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 8.5 7 5 7-5"/></svg>Bulk invite suppliers</span><a class="j-card" href="work/bulk-vendor-invite.html" style=""><span class="ws-pic" style="background:#E1ECE7"><img src="assets/img/Inviting vendors in bulk, without the wait/hero-sm.png" alt=""></span><span class="ws-t">Inviting vendors in bulk, without the wait</span><span class="chips"><span class="chip"><b>500</b> vendors per invite</span> <span class="chip"><b>4</b> edge cases designed</span> <span class="chip"><b>5</b> build issues caught</span></span></a></li><li class="mini" data-y="1720" style="top:1720px;--ink-s:#48667A;--c:#72A1C1"><span class="lab">Payment sent</span></li><li class="step r far" data-y="1850" style="top:1850px;--ink-s:#4C6583;--c:#749AC9"><span class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9.8 7 6.8 10 9.8 13M7.2 10H14a3 3 0 0 1 0 6H11"/></svg>Fix a returned check</span><a class="j-card" href="work/check-remediation.html" style=""><span class="ws-pic" style="background:#F6ECF5"><img src="assets/img/Check remediation/hero-sm.png?v=2" alt=""></span><span class="ws-t">Rescuing returned checks</span><span class="chips"><span class="chip"><b>+20%</b> remediation rate</span> <span class="chip"><b>52%</b> fixed in guided flow</span> <span class="chip"><b>2x</b> checks fixed</span></span></a></li></ol></section>
+        <section style="--tint:#E8F5EC;--deep:#B9DFC6;--ink-s:#5B5F89;--mid:#35A768" aria-labelledby="p-receiver"><div class="at" style="top:2120px;height:675px;background:#EDE9F0"><div class="ws-head"><h2 id="p-receiver">Receiver experience</h2></div></div><ol><li class="step r" data-y="2320" style="top:2320px;--ink-s:#645E88;--c:#9088C4"><span class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 2a6.5 6.5 0 0 0-6.2 8.5L2 17.8V22H6.2V19.5H8.7V17H11.2L13.5 14.7A6.5 6.5 0 1 0 15.5 2Z"/><circle fill="#fff" cx="17" cy="7" r="1.9"/></svg>Sign up to receive payment</span><a class="j-card" href="work/supplier-onboarding-agent.html" style=""><span class="ws-pic" style="background:#F6ECF5"><img src="assets/img/journey/supplier-sm.jpg" alt=""></span><span class="ws-t">Supplier onboarding</span><span class="chips"><span class="chip">Concept</span> <span class="chip">Reduced from <b>10–14</b> to <b>3–4</b> steps</span></span></a></li><li class="step l" data-y="2555" style="top:2555px;--ink-s:#705A81;--c:#A685BF"><span class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Z"/><circle fill="#fff" cx="12" cy="9.5" r="2.9"/></svg>Receive the first payment</span><a class="j-card" href="work/basic-ftu-redesign.html" style=""><span class="ws-pic" style="background:#FCEFEA"><img src="assets/img/ftu/hero-small.png" alt=""></span><span class="ws-t">Answering “Where is my money?”</span><span class="chips"><span class="chip"><b>+30%</b> invoices created</span> <span class="chip"><b>+22%</b> initial TPV</span> <span class="chip"><b>+21%</b> incremental TPV</span></span></a></li></ol></section>
+        <span class="coin" aria-hidden="true"><svg class="bills" viewBox="0 0 72 54" aria-hidden="true">
+          <path d="M4 18 48 34V50L4 34Z" fill="#2F8F57"/><path d="M48 34 68 20V36L48 50Z" fill="#237446"/>
+          <path d="M4 22 48 38 68 24M4 26 48 42 68 28M4 30 48 46 68 32" fill="none" stroke="#9BDDB0" stroke-width="1.1"/>
+          <g transform="matrix(.44 .16 -.2 .14 24 4)"><path d="M0 0H100V100H0Z" fill="#6CCB8B"/><path d="M7 12H93V88H7Z" fill="none" stroke="#2F8F57" stroke-width="4"/><ellipse cx="50" cy="50" rx="19" ry="31" fill="#D9F5E0" stroke="#2F8F57" stroke-width="3"/><circle cx="19" cy="50" r="5" fill="#2F8F57"/><circle cx="81" cy="50" r="5" fill="#2F8F57"/><path d="M59 37C56 28 42 29 42 39 42 51 59 48 59 60 59 71 43 72 40 62M50 24V77" fill="none" stroke="#1D6A3F" stroke-width="5" stroke-linecap="round"/></g>
+        </svg><svg class="tick-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      
+      <section class="earlier" aria-labelledby="earlier-h">
+        <h2 id="earlier-h">Earlier work</h2>
+        <div class="e-box"><a class="j-card e-card" href="work/altitude-design-system.html"><span class="ws-pic"><img src="assets/img/Altitude networks/hero-sm.png" alt=""></span><span class="e-text"><span class="ws-t">Marketing website &amp; design system</span><span class="chips"><span class="chip"><b>2 months</b> from interview to prototype</span> <span class="chip"><b>8+ months</b> in active use</span></span></span></a></div>
+      </section>
     </div>
-  </section>
+  </div>
 
   <section class="more wrap after" aria-labelledby="more-h">
     <h2 id="more-h" class="sr-only">More about me</h2>
@@ -1592,7 +1571,50 @@ body.fact-open {
         if (location.hash === "#about") open();
       })();
   </script>
-
+  <script>
+    (function () {
+      var route = document.querySelector('.route'), coin = route.querySelector('.coin'), halo = route.querySelector('.halo'), done = document.getElementById('done-r');
+      var wide = window.matchMedia('(min-width: 1180px)');
+      var steps = [].slice.call(route.querySelectorAll('.step')), marks = route.querySelectorAll('[data-for]'), minis = route.querySelectorAll('.mini');
+      function at(li) { return li.getBoundingClientRect().top - route.getBoundingClientRect().top + (wide.matches ? 0 : 36); }
+      var rain = route.dataset.rain.split(' '), last = +route.dataset.end, pts = [];
+      var rgb = rain.map(function (c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); });
+      // translate a height between the desktop line (0) and the line on screen (1)
+      function convert(y, from, to) {
+        var n = 1;
+        while (n < pts.length - 1 && pts[n][from] < y) n++;
+        var a = pts[n - 1], b = pts[n];
+        return a[to] + (b[to] - a[to]) * (y - a[from]) / (b[from] - a[from]);
+      }
+      function glow(y) {
+        var t = Math.max(0, Math.min(1, (convert(y, 1, 0) - 24) / (last - 24))) * (rgb.length - 1), i = Math.min(Math.floor(t), rgb.length - 2);
+        return rgb[i].map(function (v, k) { return Math.round(v + (rgb[i + 1][k] - v) * (t - i)); }).join(' ');
+      }
+      function move() {
+        var end = at(steps[steps.length - 1]), start = wide.matches ? 24 : 26;
+        var y = Math.max(start, Math.min(end, innerHeight * .55 - route.getBoundingClientRect().top));
+        halo.style.transform = coin.style.transform = 'translate(' + (wide.matches ? 497 + 22 * Math.sin(y / 150) : 51) + 'px,' + y + 'px)';
+        coin.classList.toggle('paid', y >= end);
+        halo.style.setProperty('--glow', glow(y));
+        done.setAttribute('height', y);
+        route.style.setProperty('--y', (y - 26) + 'px');
+        steps.forEach(function (li) { li.classList.toggle('reached', y >= at(li) - 2); });
+        marks.forEach(function (m) { m.classList.toggle('reached', y >= +m.dataset.for - 2); });
+        minis.forEach(function (li) { li.classList.toggle('reached', y >= at(li) - 2); });
+      }
+      function size() {
+        route.style.setProperty('--len', (at(steps[steps.length - 1]) - 26) + 'px');
+        // on phones the steps sit at other heights: stretch the rainbow so each step keeps its color
+        pts = [[24, wide.matches ? 24 : 26]].concat([].map.call(route.querySelectorAll('[data-y]'), function (li) { return [+li.dataset.y, at(li)]; }));
+        if (!wide.matches) route.style.setProperty('--rain', rain.map(function (c, i) {
+          return c + ' ' + Math.round(convert(24 + (last - 24) * i / (rain.length - 1), 0, 1) - 26) + 'px';
+        }).join(', '));
+        move();
+      }
+      addEventListener('scroll', move, { passive: true }); addEventListener('resize', size); addEventListener('load', size); size();
+      document.querySelectorAll('[data-soon]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+    })();
+  </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon='{"token": "bb018103d6134490886ee10538300744"}'></script>
